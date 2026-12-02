@@ -43,11 +43,14 @@ export async function createOrder(
 
   try {
     const docRef = doc(db, ORDERS_COLLECTION, orderId);
-    await setDoc(docRef, {
-      ...finalOrder,
-      userId: userId || null,
-      updatedAt: new Date().toISOString()
-    });
+    const sanitizedData = Object.fromEntries(
+      Object.entries({
+        ...finalOrder,
+        userId: userId || null,
+        updatedAt: new Date().toISOString(),
+      }).filter(([, value]) => value !== undefined)
+    );
+    await setDoc(docRef, sanitizedData);
     console.info(`[StyleNest] Order ${orderNumber} saved to Firestore.`);
     return finalOrder;
   } catch (error) {

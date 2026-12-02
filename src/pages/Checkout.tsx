@@ -51,7 +51,10 @@ export const Checkout: React.FC = () => {
 
   const [deliveryMethod, setDeliveryMethod] = useState<'standard' | 'express'>('standard');
   const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'Card' | 'NetBanking' | 'COD'>('COD');
-  const [upiId, setUpiId] = useState('arya@okhdfcbank');
+  const [upiId, setUpiId] = useState('');
+  const [cardNumber, setCardNumber] = useState('');
+  const [cardExpiry, setCardExpiry] = useState('');
+  const [cardCvv, setCardCvv] = useState('');
   const [selectedBank, setSelectedBank] = useState('HDFC Bank');
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [isProcessing, setIsProcessing] = useState(false);
@@ -121,39 +124,155 @@ export const Checkout: React.FC = () => {
       const orderNumber = `STN-2026-${Math.floor(1000 + Math.random() * 9000)}`;
       const trackingNumber = `BLUEDART-IND-${Math.floor(1000000 + Math.random() * 9000000)}`;
 
-      const newOrderPayload: Omit<Order, 'id'> = {
-        orderNumber,
-        createdAt: new Date().toISOString(),
-        items: [...items],
-        subtotal,
-        discount,
-        shippingFee: shippingFee + expressSurcharge,
-        total: finalPayable,
-        couponCode: appliedCoupon?.code,
-        paymentMethod,
-        paymentStatus: paymentMethod === 'COD' ? 'Pending' : 'Pending',
-        orderStatus: 'Placed',
-        shippingAddress,
-        estimatedDelivery: deliveryMethod === 'express' ? 'Tomorrow, within 24 Hours' : 'In 2-3 Business Days',
-        trackingNumber,
-        courierPartner: 'BlueDart Apex Air Express',
+      const finalizeOrder = async (
+        paymentStatus: 'Pending' | 'Completed',
+        paymentDetails?: { razorpayOrderId?: string; razorpayPaymentId?: string }
+      ) => {
+        const newOrderPayload: Omit<Order, 'id'> & {
+          id?: string;
+          razorpayOrderId?: string;
+          razorpayPaymentId?: string;
+        } = {
+          ...(paymentDetails?.razorpayOrderId ? { id: paymentDetails.razorpayOrderId } : {}),
+          orderNumber,
+          createdAt: new Date().toISOString(),
+          items: [...items],
+          subtotal,
+          discount,
+          shippingFee: shippingFee + expressSurcharge,
+          total: finalPayable,
+          ...(appliedCoupon?.code ? { couponCode: appliedCoupon.code } : {}),
+          paymentMethod,
+          paymentStatus,
+          ...(paymentDetails?.razorpayOrderId ? { razorpayOrderId: paymentDetails.razorpayOrderId } : {}),
+          ...(paymentDetails?.razorpayPaymentId ? { razorpayPaymentId: paymentDetails.razorpayPaymentId } : {}),
+          orderStatus: 'Placed',
+          shippingAddress,
+          estimatedDelivery: deliveryMethod === 'express' ? 'Tomorrow, within 24 Hours' : 'In 2-3 Business Days',
+          trackingNumber,
+          courierPartner: 'BlueDart Apex Air Express',
+        };
+
+        const finalOrder = await createOrder(newOrderPayload, user?.id);
+        addOrder(finalOrder);
+        clearCart();
+        setIsProcessing(false);
+
+        toast.luxury('Order Placed Successfully', `Thank you for choosing STYLENEST × DRIPPY. Order #${finalOrder.orderNumber} confirmed.`);
+        navigate(`/order-confirmation/${finalOrder.orderNumber}`, { state: { order: finalOrder } });
       };
 
-      const finalOrder = await createOrder(newOrderPayload, user?.id);
+      if (paymentMethod === 'COD') {
+        await finalizeOrder('Pending');
+        return;
+      }
 
-      // Add to orders in context
-      addOrder(finalOrder);
+      const RazorpayConstructor = (window as any).Razorpay;
+      if (!RazorpayConstructor) {
+        setIsProcessing(false);
+        toast.error('Payment Unavailable', 'Razorpay Checkout failed to load. Please refresh and try again.');
+        return;
+      }
 
-      // Clear cart
-      clearCart();
-      setIsProcessing(false);
+      const razorpayKey = import.meta.env.VITE_RAZORPAY_KEY_ID;
+      if (!razorpayKey) {
+        setIsProcessing(false);
+        toast.error('Configuration Error', 'Razorpay public key is missing.');
+        return;
+      }
 
-      toast.luxury('Order Placed Successfully', `Thank you for choosing STYLENEST × DRIPPY. Order #${finalOrder.orderNumber} confirmed.`);
-      navigate(`/order-confirmation/${finalOrder.orderNumber}`, { state: { order: finalOrder } });
-    } catch (err) {
+      const parseJsonResponse = async (res: Response, endpoint: string) => {
+        const rawText = await res.text();
+        if (!rawText) {
+          throw new Error(
+            `${endpoint} returned an empty response (HTTP ${res.status}). Ensure the Vercel API server is running (e.g. npx vercel dev).`
+          );
+        }
+        try {
+          return JSON.parse(rawText);
+        } catch {
+          throw new Error(
+            `${endpoint} returned invalid JSON (HTTP ${res.status}). Ensure /api/* routes are served by Vercel.`
+          );
+        }
+      };
+
+      const orderRes = await fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount: Math.round(finalPayable * 100),
+          currency: 'INR',
+          receipt: orderNumber,
+        }),
+      });
+
+      const orderData = await parseJsonResponse(orderRes, '/api/create-order');
+      if (!orderRes.ok || !orderData.order_id) {
+        throw new Error(orderData.error || 'Failed to initiate payment order.');
+      }
+
+      const rzp = new RazorpayConstructor({
+        key: razorpayKey,
+        amount: orderData.amount,
+        currency: orderData.currency,
+        name: 'STYLENEST × DRIPPY',
+        description: `Order #${orderNumber}`,
+        order_id: orderData.order_id,
+        prefill: {
+          name: shippingAddress.fullName,
+          email: contactInfo.email,
+          contact: contactInfo.phone,
+        },
+        theme: {
+          color: '#4A0E1C',
+        },
+        modal: {
+          ondismiss: () => {
+            setIsProcessing(false);
+            toast.error('Payment Cancelled', 'You closed the payment window before completing the transaction.');
+          },
+        },
+        handler: async (response: {
+          razorpay_payment_id: string;
+          razorpay_order_id: string;
+          razorpay_signature: string;
+        }) => {
+          try {
+            const verifyRes = await fetch('/api/verify-payment', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(response),
+            });
+            const verifyData = await parseJsonResponse(verifyRes, '/api/verify-payment');
+            if (!verifyRes.ok || !verifyData.success) {
+              setIsProcessing(false);
+              toast.error('Verification Failed', verifyData.error || 'Payment signature verification failed.');
+              return;
+            }
+            await finalizeOrder('Completed', {
+              razorpayOrderId: response.razorpay_order_id,
+              razorpayPaymentId: response.razorpay_payment_id,
+            });
+          } catch (verifyErr) {
+            console.error('Payment verification error:', verifyErr);
+            setIsProcessing(false);
+            toast.error('Verification Error', 'Could not verify payment. Please contact support.');
+          }
+        },
+      });
+
+      rzp.on('payment.failed', (response: any) => {
+        setIsProcessing(false);
+        const reason = response?.error?.description || 'Payment failed. Please try again.';
+        toast.error('Payment Failed', reason);
+      });
+
+      rzp.open();
+    } catch (err: any) {
       console.error('Failed to create order:', err);
       setIsProcessing(false);
-      toast.error('Order Failed', 'Could not complete order creation. Please try again.');
+      toast.error('Order Failed', err?.message || 'Could not complete order creation. Please try again.');
     }
   };
 
@@ -473,7 +592,7 @@ export const Checkout: React.FC = () => {
                     }`}
                   >
                     <CreditCard className="w-4 h-4" />
-                    <span>Cards (Demo)</span>
+                    <span>Cards</span>
                   </button>
 
                   <button
@@ -502,7 +621,7 @@ export const Checkout: React.FC = () => {
                 {/* Sub-panels for payment */}
                 {paymentMethod === 'UPI' && (
                   <div className="p-4 bg-elan-50 rounded-sm border border-elan-200 space-y-3">
-                    <p className="text-xs text-elan-700">Enter your UPI ID (VPA) or scan demo QR code:</p>
+                    <p className="text-xs text-elan-700">Enter your UPI ID (VPA) or pay via Razorpay:</p>
                     <input
                       type="text"
                       value={upiId}
@@ -521,11 +640,14 @@ export const Checkout: React.FC = () => {
                   <div className="p-4 bg-elan-50 rounded-sm border border-elan-200 space-y-3">
                     <div className="grid grid-cols-2 gap-3 text-xs">
                       <div className="col-span-2">
-                        <label className="block text-[11px] text-elan-500 uppercase tracking-wider mb-1 font-semibold">Demo Card Number</label>
+                        <label className="block text-[11px] text-elan-500 uppercase tracking-wider mb-1 font-semibold">Card Number</label>
                         <input
                           type="text"
-                          readOnly
-                          value="4242 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4242"
+                          inputMode="numeric"
+                          maxLength={19}
+                          value={cardNumber}
+                          onChange={(e) => setCardNumber(e.target.value)}
+                          placeholder="Enter card number (or enter in Razorpay modal)"
                           className="w-full bg-white border border-elan-300 p-2 text-xs rounded font-mono"
                         />
                       </div>
@@ -533,23 +655,29 @@ export const Checkout: React.FC = () => {
                         <label className="block text-[11px] text-elan-500 uppercase tracking-wider mb-1 font-semibold">Expiry</label>
                         <input
                           type="text"
-                          readOnly
-                          value="12/28"
+                          inputMode="numeric"
+                          maxLength={5}
+                          value={cardExpiry}
+                          onChange={(e) => setCardExpiry(e.target.value)}
+                          placeholder="MM/YY"
                           className="w-full bg-white border border-elan-300 p-2 text-xs rounded font-mono"
                         />
                       </div>
                       <div>
                         <label className="block text-[11px] text-elan-500 uppercase tracking-wider mb-1 font-semibold">CVV</label>
                         <input
-                          type="text"
-                          readOnly
-                          value="***"
+                          type="password"
+                          inputMode="numeric"
+                          maxLength={4}
+                          value={cardCvv}
+                          onChange={(e) => setCardCvv(e.target.value)}
+                          placeholder="CVV"
                           className="w-full bg-white border border-elan-300 p-2 text-xs rounded font-mono"
                         />
                       </div>
                     </div>
                     <p className="text-[11px] text-elan-500 italic">
-                      * Pre-populated with PCI-DSS compliant sandbox credentials.
+                      * Card payments are securely processed inside Razorpay&apos;s encrypted checkout modal. Raw card details are never sent to our servers or stored.
                     </p>
                   </div>
                 )}
@@ -670,7 +798,15 @@ export const Checkout: React.FC = () => {
               <div className="p-3 bg-amber-50 border border-amber-200/80 rounded-sm text-[11px] text-amber-900 flex items-start gap-2">
                 <ShieldCheck className="w-4 h-4 text-amber-700 flex-shrink-0 mt-0.5" />
                 <p>
-                  <strong>Simulated Checkout Mode:</strong> Your order will be recorded in your Firestore <code>orders</code> collection with tracking telemetry. No real banking charge will be incurred.
+                  {paymentMethod === 'COD' ? (
+                    <>
+                      <strong>Cash on Delivery:</strong> Your order will be placed now and collected upon delivery.
+                    </>
+                  ) : (
+                    <>
+                      <strong>Razorpay Secure Checkout:</strong> Clicking Place Order opens Razorpay&apos;s encrypted payment modal. Your order is confirmed only after server-side signature verification.
+                    </>
+                  )}
                 </p>
               </div>
 
