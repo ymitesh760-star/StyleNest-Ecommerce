@@ -248,3 +248,25 @@ export async function processOrderRefund(
   }
 }
 
+export async function updateOrderQikinkStatus(
+  orderId: string,
+  qikinkOrderId: string | undefined,
+  qikinkStatus: string
+): Promise<void> {
+  if (!isFirebaseConfigured || !db) {
+    return;
+  }
+
+  try {
+    const docRef = doc(db, ORDERS_COLLECTION, orderId);
+    await updateDoc(docRef, {
+      ...(qikinkOrderId ? { qikinkOrderId } : {}),
+      qikinkStatus,
+      updatedAt: new Date().toISOString(),
+    });
+  } catch (error) {
+    console.error(`[StyleNest] Failed to update Qikink status for ${orderId}:`, error);
+    throw error;
+  }
+}
+

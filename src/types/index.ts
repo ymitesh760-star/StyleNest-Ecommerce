@@ -114,6 +114,8 @@ export interface Order {
   refundAmount?: number;
   refundMode?: 'Original Source' | 'Store Credit' | 'Bank Transfer (COD)';
   customerNotes?: string;
+  qikinkOrderId?: string;
+  qikinkStatus?: string;
 }
 
 export interface UserProfile {

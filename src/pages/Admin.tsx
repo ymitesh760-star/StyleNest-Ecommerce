@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useProducts } from '../context/ProductContext';
+import { updateOrderQikinkStatus } from '../services/orderService';
 import { Product, Order, OrderStatus, UserProfile } from '../types';
 import { useToast } from '../context/ToastContext';
 import {
@@ -81,8 +82,33 @@ export const Admin: React.FC = () => {
   const [formIsNewArrival, setFormIsNewArrival] = useState(true);
   const [formIsBestseller, setFormIsBestseller] = useState(false);
   const [formIsTrending, setFormIsTrending] = useState(false);
-  const [formAffiliateUrl, setFormAffiliateUrl] = useState('');
-  const [isFetchingUrl, setIsFetchingUrl] = useState(false);
+  const [pushingQikinkId, setPushingQikinkId] = useState<string | null>(null);
+
+  const handlePushToQikink = async (order: Order) => {
+    setPushingQikinkId(order.id);
+    try {
+      const res = await fetch('/api/qikink-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(order),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        toast.error('Qikink Push Failed', data.error || 'Could not push order to Qikink.');
+        return;
+      }
+      await updateOrderQikinkStatus(order.id, data.qikinkOrderId, String(data.status || 'Created'));
+      toast.success(
+        'Pushed to Qikink',
+        `Order ${order.orderNumber} synced${data.qikinkOrderId ? ` (Qikink #${data.qikinkOrderId})` : ''}.`
+      );
+    } catch (err: any) {
+      console.error('Qikink push error:', err);
+      toast.error('Qikink Error', err?.message || 'Failed to reach /api/qikink-order.');
+    } finally {
+      setPushingQikinkId(null);
+    }
+  };
 
   // Order Inspection & Dispatch Modal
   const [viewingOrderModal, setViewingOrderModal] = useState<Order | null>(null);
@@ -234,7 +260,6 @@ export const Admin: React.FC = () => {
     setFormIsNewArrival(true);
     setFormIsBestseller(false);
     setFormIsTrending(false);
-    setFormAffiliateUrl('');
     setIsModalOpen(true);
   };
 
@@ -246,7 +271,6 @@ export const Admin: React.FC = () => {
     setFormSku(p.sku || `SN-${p.id.toUpperCase()}`);
     setFormCategory(p.category);
     setFormSubcategory(p.subcategory);
-    setFormAffiliateUrl(p.affiliateUrl || '');
     setFormPrice(p.price);
     setFormOriginalPrice(p.originalPrice);
     setFormStock(p.stockCount);
@@ -301,47 +325,6 @@ export const Admin: React.FC = () => {
   };
 
   // Save Product (Add or Edit)
-  const handleFetchFromUrl = async () => {
-    const targetUrl = formAffiliateUrl.trim();
-    if (!targetUrl) {
-      toast.error('URL Required', 'Please paste an Amazon, Flipkart, Myntra, or partner product URL.');
-      return;
-    }
-
-    setIsFetchingUrl(true);
-    try {
-      const res = await fetch('/api/fetch-product', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: targetUrl }),
-      });
-      const data = await res.json();
-
-      if (!res.ok) {
-        toast.error('Fetch Failed', data.error || 'Could not fetch product details.');
-        return;
-      }
-
-      if (data.title) setFormName(data.title);
-      if (data.brand) setFormBrand(data.brand);
-      if (data.description) setFormDescription(data.description);
-      if (typeof data.price === 'number' && data.price > 0) setFormPrice(data.price);
-      if (data.image) setFormImages([data.image]);
-      if (data.affiliateUrl) setFormAffiliateUrl(data.affiliateUrl);
-
-      if (data.message) {
-        toast.info('Partial Import', data.message);
-      } else {
-        toast.success('Details Imported', 'Product metadata auto-filled. Review and save.');
-      }
-    } catch (err: any) {
-      console.error('Failed to fetch product URL:', err);
-      toast.error('Fetch Error', 'Ensure Vercel API routes are running (npm run dev:vercel).');
-    } finally {
-      setIsFetchingUrl(false);
-    }
-  };
-
   const handleSaveProduct = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -400,7 +383,6 @@ export const Admin: React.FC = () => {
           isNewArrival: formIsNewArrival,
           isBestseller: formIsBestseller,
           isTrending: formIsTrending,
-          affiliateUrl: formAffiliateUrl.trim() || undefined,
         };
         await createOrUpdateProduct(updated);
         toast.success('Product Updated', `${formName} has been revised successfully.`);
@@ -429,7 +411,6 @@ export const Admin: React.FC = () => {
           isNewArrival: formIsNewArrival,
           isBestseller: formIsBestseller,
           isTrending: formIsTrending,
-          affiliateUrl: formAffiliateUrl.trim() || undefined,
           createdAt: new Date().toISOString(),
         };
         await createOrUpdateProduct(newProd);
@@ -912,7 +893,21 @@ export const Admin: React.FC = () => {
                   <tr key={o.id} className="hover:bg-neutral-50 transition-colors">
                     <td className="py-3.5 px-3">
                       <span className="font-mono font-bold text-[#0A0A0A] block">{o.orderNumber}</span>
-                      <span className="text-[10px] text-neutral-400 font-mono">{o.trackingNumber}</span>
+                      <span className="text-[10px] text-neutral-400 font-mono block">{o.trackingNumber}</span>
+                      {o.qikinkOrderId ? (
+                        <span className="inline-block mt-1 text-[9px] font-mono bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5">
+                          Qikink #{o.qikinkOrderId} ({o.qikinkStatus || 'Synced'})
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => handlePushToQikink(o)}
+                          disabled={pushingQikinkId === o.id}
+                          className="mt-1.5 px-2 py-1 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#E8E2D8] text-[9px] font-bold uppercase tracking-wider transition-colors disabled:opacity-50"
+                        >
+                          {pushingQikinkId === o.id ? 'Pushing...' : 'Push to Qikink'}
+                        </button>
+                      )}
                     </td>
 
                     <td className="py-3.5 px-3">
@@ -1341,30 +1336,6 @@ export const Admin: React.FC = () => {
             </div>
 
             <form onSubmit={handleSaveProduct} className="space-y-4">
-              {/* Import from Product Link (Affiliate / Partner URL) */}
-              <div className="p-3 bg-[#F4F0E8] border border-black/15 rounded-xs space-y-2">
-                <label className="block font-bold uppercase tracking-wider text-[10px] text-neutral-600">
-                  Import from Product Link (Amazon / Flipkart / Myntra / Affiliate URL)
-                </label>
-                <div className="flex flex-col sm:flex-row gap-2">
-                  <input
-                    type="url"
-                    value={formAffiliateUrl}
-                    onChange={(e) => setFormAffiliateUrl(e.target.value)}
-                    placeholder="https://www.amazon.in/dp/..."
-                    className="flex-1 bg-white border border-black/20 p-2 text-xs text-[#0A0A0A] outline-none focus:border-black"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleFetchFromUrl}
-                    disabled={isFetchingUrl}
-                    className="px-4 py-2 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#E8E2D8] text-[10px] font-bold uppercase tracking-widest transition-colors disabled:opacity-50 shrink-0"
-                  >
-                    {isFetchingUrl ? 'Fetching...' : 'Fetch Details'}
-                  </button>
-                </div>
-              </div>
-
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block font-bold mb-1 uppercase tracking-wider text-[10px] text-neutral-500">
