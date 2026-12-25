@@ -29,8 +29,7 @@ interface ProductContextType {
 const ProductContext = createContext<ProductContextType | undefined>(undefined);
 
 export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  // Start with full normalized 24-piece luxury catalog
-  const [products, setProducts] = useState<Product[]>(() => PRODUCTS.map(normalizeProduct));
+  const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [isFirestoreEmpty, setIsFirestoreEmpty] = useState<boolean>(false);
@@ -56,7 +55,7 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
               setIsFirestoreEmpty(false);
               setError(null);
             } else {
-              setProducts(PRODUCTS.map(normalizeProduct));
+              setProducts([]);
               setIsFirestoreEmpty(true);
               setError(null);
             }
@@ -64,8 +63,7 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
           },
           (err: any) => {
             setLoading(false);
-            // Graceful fallback to built-in portfolio so user experience is flawless
-            setProducts(PRODUCTS);
+            setProducts([]);
             let msg = err.message || 'Error communicating with Cloud Firestore';
             if (err.code === 'permission-denied') {
               msg = 'Permission Denied: Ensure firestore.rules allows public read access to the "products" collection.';
@@ -123,7 +121,11 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
 
   const createOrUpdateProduct = async (product: Product): Promise<void> => {
     const normalized = normalizeProduct(product);
-    // Optimistic local update
+
+    if (isFirebaseConfigured) {
+      await saveProduct(normalized);
+    }
+
     setProducts((prev) => {
       const idx = prev.findIndex((p) => p.id === normalized.id);
       if (idx >= 0) {
@@ -133,17 +135,14 @@ export const ProductProvider: React.FC<{ children: ReactNode }> = ({ children })
       }
       return [normalized, ...prev];
     });
-
-    if (isFirebaseConfigured) {
-      await saveProduct(normalized);
-    }
   };
 
   const removeProduct = async (productId: string): Promise<void> => {
-    setProducts((prev) => prev.filter((p) => p.id !== productId));
     if (isFirebaseConfigured) {
       await serviceDeleteProduct(productId);
     }
+
+    setProducts((prev) => prev.filter((p) => p.id !== productId));
   };
 
   const seedCatalogToFirestore = async (): Promise<{ count: number; message: string }> => {

@@ -21,7 +21,7 @@ export const Home: React.FC = () => {
   const [activeTrendingTab, setActiveTrendingTab] = useState<'all' | ProductCategory>('all');
 
   React.useEffect(() => {
-    document.title = 'StyleNest × Drippy | Ultra-Premium Luxury Fashion & Haute Parfumerie';
+    document.title = 'STYLENEST | Ultra-Premium Luxury Fashion & Haute Parfumerie';
     window.scrollTo(0, 0);
   }, []);
 
@@ -55,7 +55,7 @@ export const Home: React.FC = () => {
   }, [activeProducts]);
 
   return (
-    <div className="space-y-12 sm:space-y-16 lg:space-y-20 pb-16 bg-[#F8F0E2]">
+    <div className="space-y-12 sm:space-y-16 lg:space-y-20 pb-16 bg-[#E8E2D8]">
       {/* 1. Cinematic Hero Section (Royal Burgundy × Champagne Editorial) */}
       <HeroSection />
 
@@ -90,7 +90,7 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. Official Brand Collaboration: STYLENEST × DRIPPY */}
+      {/* 4. Official Brand Collaboration: STYLENEST */}
       <BrandCollaborationShowcase />
 
       {/* 5. Shop By Category Showcase (Deep Burgundy Strip) */}
@@ -149,8 +149,8 @@ export const Home: React.FC = () => {
                 onClick={() => setActiveTrendingTab(tab.id as any)}
                 className={`px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-all shrink-0 ${
                   activeTrendingTab === tab.id
-                    ? 'bg-[#4A0E1C] text-[#F8F0E2] border border-[#D8BD83]/50 shadow-xs'
-                    : 'bg-[#F8F0E2] border border-[#D8BD83]/40 text-[#6A5559] hover:text-[#4A0E1C]'
+                    ? 'bg-[#4A0E1C] text-[#E8E2D8] border border-[#D8BD83]/50 shadow-xs'
+                    : 'bg-[#E8E2D8] border border-[#D8BD83]/40 text-[#6A5559] hover:text-[#4A0E1C]'
                 }`}
               >
                 {tab.label}
@@ -168,7 +168,7 @@ export const Home: React.FC = () => {
 
       {/* 8. Haute Parfumerie Olfactory Atelier Spotlight */}
       {featuredPerfume && (
-        <section className="bg-gradient-to-br from-[#2A0710] via-[#1E050B] to-[#120206] text-[#F8F0E2] py-16 sm:py-24 border-y border-[#D8BD83]/40 relative overflow-hidden">
+        <section className="bg-gradient-to-br from-[#2A0710] via-[#1E050B] to-[#120206] text-[#E8E2D8] py-16 sm:py-24 border-y border-[#D8BD83]/40 relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
               {/* Visual Bottle Image */}
@@ -194,7 +194,7 @@ export const Home: React.FC = () => {
                   <span>The Olfactory Atelier</span>
                 </div>
 
-                <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#F8F0E2] leading-tight">
+                <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#E8E2D8] leading-tight">
                   {featuredPerfume.name}
                 </h2>
 
@@ -209,7 +209,7 @@ export const Home: React.FC = () => {
                       <span className="text-[9px] uppercase font-mono tracking-wider text-[#D8BD83] font-bold block mb-1">
                         Top Notes
                       </span>
-                      <p className="text-[11px] text-[#F8F0E2] font-medium leading-tight">
+                      <p className="text-[11px] text-[#E8E2D8] font-medium leading-tight">
                         {featuredPerfume.fragranceNotes.top.join(', ')}
                       </p>
                     </div>
@@ -217,7 +217,7 @@ export const Home: React.FC = () => {
                       <span className="text-[9px] uppercase font-mono tracking-wider text-[#D8BD83] font-bold block mb-1">
                         Heart Notes
                       </span>
-                      <p className="text-[11px] text-[#F8F0E2] font-medium leading-tight">
+                      <p className="text-[11px] text-[#E8E2D8] font-medium leading-tight">
                         {featuredPerfume.fragranceNotes.heart.join(', ')}
                       </p>
                     </div>
@@ -225,7 +225,7 @@ export const Home: React.FC = () => {
                       <span className="text-[9px] uppercase font-mono tracking-wider text-[#D8BD83] font-bold block mb-1">
                         Base Accords
                       </span>
-                      <p className="text-[11px] text-[#F8F0E2] font-medium leading-tight">
+                      <p className="text-[11px] text-[#E8E2D8] font-medium leading-tight">
                         {featuredPerfume.fragranceNotes.base.join(', ')}
                       </p>
                     </div>
@@ -258,12 +258,12 @@ export const Home: React.FC = () => {
 
       {/* 11. Brand Commitment Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-8 mb-12">
-        <div className="bg-[#2A0710] text-[#F8F0E2] p-8 sm:p-14 relative overflow-hidden border border-[#D8BD83]/40 shadow-xl">
+        <div className="bg-[#2A0710] text-[#E8E2D8] p-8 sm:p-14 relative overflow-hidden border border-[#D8BD83]/40 shadow-xl">
           <div className="relative z-10 max-w-xl space-y-4">
             <span className="text-[10px] uppercase font-mono font-bold tracking-[0.25em] text-[#D8BD83]">
               StyleNest Standard
             </span>
-            <h3 className="font-serif text-2xl sm:text-4xl tracking-tight leading-tight text-[#F8F0E2] uppercase font-bold">
+            <h3 className="font-serif text-2xl sm:text-4xl tracking-tight leading-tight text-[#E8E2D8] uppercase font-bold">
               Crafted in Italy, France, and India with Unyielding Exactitude.
             </h3>
             <p className="text-xs sm:text-sm text-[#D8BD83]/80 leading-relaxed font-normal">

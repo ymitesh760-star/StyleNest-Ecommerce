@@ -144,7 +144,7 @@ export function normalizeProduct(raw: any): Product {
     ...raw,
     id: String(raw.id || `prod-${Date.now()}`),
     name: String(raw.name || 'Untitled Creation'),
-    brand: String(raw.brand || 'STYLENEST × DRIPPY'),
+    brand: String(raw.brand || 'STYLENEST'),
     sku: raw.sku ? String(raw.sku) : undefined,
     category: (raw.category || 'men') as any,
     subcategory: String(raw.subcategory || 'Atelier'),

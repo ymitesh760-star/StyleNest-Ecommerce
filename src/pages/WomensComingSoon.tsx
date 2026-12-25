@@ -11,7 +11,7 @@ export const WomensComingSoon: React.FC = () => {
   const toast = useToast();
 
   React.useEffect(() => {
-    document.title = 'Women’s Collection • Coming Soon | STYLENEST × DRIPPY';
+    document.title = 'Women’s Collection • Coming Soon | STYLENEST';
     window.scrollTo(0, 0);
   }, []);
 
@@ -63,7 +63,7 @@ export const WomensComingSoon: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8F0E2] text-[#32141B] font-sans">
+    <div className="min-h-screen bg-[#E8E2D8] text-[#32141B] font-sans">
       {/* Editorial Hero Container */}
       <div className="relative border-b border-[#D8BD83]/30 overflow-hidden">
         {/* Subtle Background Watermark */}
@@ -78,7 +78,7 @@ export const WomensComingSoon: React.FC = () => {
           <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#F2E6D2] border border-[#D8BD83]/60 rounded-none shadow-xs text-[#4A0E1C] mb-6">
             <Sparkles className="w-3.5 h-3.5 text-[#4A0E1C]" />
             <span className="text-[11px] font-mono font-bold tracking-[0.25em] uppercase">
-              STYLENEST &times; DRIPPY &bull; Collection Privée
+              STYLENEST &bull; Collection Privée
             </span>
           </div>
 
@@ -92,7 +92,7 @@ export const WomensComingSoon: React.FC = () => {
 
           {/* Editorial Narrative */}
           <p className="text-xs sm:text-sm text-[#89786C] max-w-2xl mx-auto mt-6 leading-relaxed font-normal">
-            Our atelier is tailoring the inaugural STYLENEST &times; DRIPPY womenswear capsule. 
+            Our atelier is tailoring the inaugural STYLENEST womenswear capsule. 
             Regal Indian couture embroideries, fluid raw silks, and relaxed street silhouettes crafted to redefine contemporary luxury.
           </p>
 
@@ -122,7 +122,7 @@ export const WomensComingSoon: React.FC = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="px-6 py-3 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#F8F0E2] text-xs font-bold uppercase tracking-wider rounded-none shrink-0 transition-colors flex items-center justify-center gap-2 border border-[#D8BD83]/40"
+                    className="px-6 py-3 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#E8E2D8] text-xs font-bold uppercase tracking-wider rounded-none shrink-0 transition-colors flex items-center justify-center gap-2 border border-[#D8BD83]/40"
                   >
                     <span>{isSubmitting ? 'Reserving...' : 'Join Private Waitlist'}</span>
                   </button>
@@ -143,7 +143,7 @@ export const WomensComingSoon: React.FC = () => {
 
             <Link
               to="/men"
-              className="px-6 py-3 bg-[#4A0E1C] text-[#F8F0E2] text-xs font-bold uppercase tracking-wider hover:bg-[#2A0710] transition-all flex items-center gap-2 shadow-xs border border-[#D8BD83]/40"
+              className="px-6 py-3 bg-[#4A0E1C] text-[#E8E2D8] text-xs font-bold uppercase tracking-wider hover:bg-[#2A0710] transition-all flex items-center gap-2 shadow-xs border border-[#D8BD83]/40"
             >
               <span>Discover Menswear</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#D8BD83]" />

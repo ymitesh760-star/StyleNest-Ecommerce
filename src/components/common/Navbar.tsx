@@ -161,6 +161,7 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { name: 'Men', path: '/men', key: 'men' },
+    { name: 'Women', path: '/women', key: 'women' },
     { name: 'Footwear', path: '/shoes', key: 'shoes' },
     { name: 'Haute Parfumerie', path: '/perfumes', key: 'perfumes' },
     { name: 'New Arrivals', path: '/new-arrivals' },
@@ -180,8 +181,8 @@ export const Navbar: React.FC = () => {
         <nav
           className={`w-full transition-all duration-300 ${
             isScrolled
-              ? 'bg-[#F8F0E2]/95 backdrop-blur-md shadow-sm border-b border-[#D8BD83]/30'
-              : 'bg-[#F8F0E2] border-b border-[#D8BD83]/20'
+              ? 'bg-[#E8E2D8]/95 backdrop-blur-md shadow-sm border-b border-[#D8BD83]/30'
+              : 'bg-[#E8E2D8] border-b border-[#D8BD83]/20'
           }`}
           role="navigation"
           aria-label="Main Navigation"
@@ -243,7 +244,7 @@ export const Navbar: React.FC = () => {
                 {isAdmin && (
                   <Link
                     to="/admin"
-                    className="hidden xl:flex items-center gap-1.5 px-3 py-1 bg-[#4A0E1C] text-[#F8F0E2] border border-[#D8BD83]/40 rounded text-[10px] font-semibold uppercase tracking-wider-luxury hover:bg-[#2A0710] transition-colors shadow-xs"
+                    className="hidden xl:flex items-center gap-1.5 px-3 py-1 bg-[#4A0E1C] text-[#E8E2D8] border border-[#D8BD83]/40 rounded text-[10px] font-semibold uppercase tracking-wider-luxury hover:bg-[#2A0710] transition-colors shadow-xs"
                     title="Store Director Atelier Portal"
                   >
                     <ShieldAlert className="w-3.5 h-3.5 text-[#D8BD83]" />
@@ -260,7 +261,7 @@ export const Navbar: React.FC = () => {
                 >
                   <User className="w-4 h-4 sm:w-5 sm:h-5" />
                   {user && (
-                    <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#4A0E1C] ring-2 ring-[#F8F0E2]" />
+                    <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#4A0E1C] ring-2 ring-[#E8E2D8]" />
                   )}
                 </Link>
 
@@ -272,7 +273,7 @@ export const Navbar: React.FC = () => {
                 >
                   <Heart className="w-4 h-4 sm:w-5 sm:h-5" />
                   {wishlistCount > 0 && (
-                    <span className="absolute -top-0.5 -right-0.5 bg-[#4A0E1C] text-[#F8F0E2] text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center ring-2 ring-[#F8F0E2] animate-fade-in">
+                    <span className="absolute -top-0.5 -right-0.5 bg-[#4A0E1C] text-[#E8E2D8] text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center ring-2 ring-[#E8E2D8] animate-fade-in">
                       {wishlistCount}
                     </span>
                   )}
@@ -281,13 +282,13 @@ export const Navbar: React.FC = () => {
                 {/* Shopping Bag with Subtotal Pill */}
                 <button
                   onClick={() => setIsCartOpen(true)}
-                  className="flex items-center gap-2 pl-3 pr-3.5 py-1.5 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#F8F0E2] border border-[#D8BD83]/40 rounded-xs transition-all shadow-xs group"
+                  className="flex items-center gap-2 pl-3 pr-3.5 py-1.5 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#E8E2D8] border border-[#D8BD83]/40 rounded-xs transition-all shadow-xs group"
                   aria-label={`Shopping bag with ${itemCount} items`}
                 >
                   <ShoppingBag className="w-4 h-4 text-[#D8BD83] group-hover:scale-105 transition-transform" />
                   <span className="text-xs font-bold tracking-wider">{itemCount}</span>
                   {subtotal > 0 && (
-                    <span className="hidden sm:inline-block text-[11px] font-semibold text-[#F8F0E2] border-l border-white/20 pl-2 transition-colors">
+                    <span className="hidden sm:inline-block text-[11px] font-semibold text-[#E8E2D8] border-l border-white/20 pl-2 transition-colors">
                       ₹{subtotal.toLocaleString('en-IN')}
                     </span>
                   )}
@@ -349,7 +350,7 @@ export const Navbar: React.FC = () => {
           <div
             onMouseEnter={() => handleMouseEnter(activeMegaMenu)}
             onMouseLeave={handleMouseLeave}
-            className="hidden lg:block absolute top-full left-0 w-full bg-[#F8F0E2] border-b border-[#D8BD83]/30 shadow-luxury animate-fade-in z-30"
+            className="hidden lg:block absolute top-full left-0 w-full bg-[#E8E2D8] border-b border-[#D8BD83]/30 shadow-luxury animate-fade-in z-30"
           >
             <div className="max-w-7xl mx-auto px-8 py-8 grid grid-cols-12 gap-8 items-start">
               {/* Column 1: Category Info */}
@@ -461,7 +462,7 @@ export const Navbar: React.FC = () => {
                 <BrandLogo layout="horizontal" size="sm" variant="dark" />
                 <button
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="p-1.5 text-[#777777] hover:text-[#0A0A0A] rounded-full hover:bg-[#F8F6F2] transition-colors"
+                  className="p-1.5 text-[#777777] hover:text-[#0A0A0A] rounded-full hover:bg-[#E8E2D8] transition-colors"
                   aria-label="Close navigation menu"
                 >
                   <X className="w-5 h-5" />
@@ -518,7 +519,7 @@ export const Navbar: React.FC = () => {
                 <NavLink
                   to="/sale"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center justify-between py-2.5 px-3 rounded text-xs uppercase tracking-wider font-bold text-[#4A0E1C] hover:bg-[#4A0E1C] hover:text-[#F8F0E2] transition-colors"
+                  className="flex items-center justify-between py-2.5 px-3 rounded text-xs uppercase tracking-wider font-bold text-[#4A0E1C] hover:bg-[#4A0E1C] hover:text-[#E8E2D8] transition-colors"
                 >
                   <span>The Archive (Sale)</span>
                   <span className="text-[10px] px-2 py-0.5 bg-[#4A0E1C] text-[#D8BD83] rounded font-bold">20% Off</span>

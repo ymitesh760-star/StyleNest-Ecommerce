@@ -78,7 +78,8 @@ export async function verifyUserAdminStatus(fbUser: FirebaseUser): Promise<boole
       email && [
         'admin@stylenest.com',
         'director@stylenest.com',
-        'miteshyadav7575@gmail.com'
+        'miteshyadav7575@gmail.com',
+        'stylenest.admin26@gmail.com'
       ].includes(email)
     );
     return hasAdminClaim || isWhitelistedEmail;

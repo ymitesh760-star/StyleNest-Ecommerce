@@ -333,9 +333,9 @@ export const ProductDetails: React.FC = () => {
   }
 
   return (
-    <div className="bg-[#F8F0E2] min-h-screen pb-24">
+    <div className="bg-[#E8E2D8] min-h-screen pb-24">
       {/* Breadcrumbs */}
-      <div className="bg-[#F8F0E2] border-b border-[#D8BD83]/30 py-3.5 px-4 sm:px-8">
+      <div className="bg-[#E8E2D8] border-b border-[#D8BD83]/30 py-3.5 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto flex items-center justify-between text-[11px] uppercase tracking-wider-luxury text-elan-400">
           <div className="flex items-center gap-2 overflow-hidden">
             <Link to="/" className="hover:text-elan-950 transition-colors shrink-0">Home</Link>

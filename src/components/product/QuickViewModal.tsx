@@ -64,7 +64,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 p-1.5 bg-[#F8F0E2]/90 backdrop-blur rounded-none text-[#89786C] hover:text-[#4A0E1C] border border-[#D8BD83]/40 shadow-xs transition-colors"
+          className="absolute top-4 right-4 z-10 p-1.5 bg-[#E8E2D8]/90 backdrop-blur rounded-none text-[#89786C] hover:text-[#4A0E1C] border border-[#D8BD83]/40 shadow-xs transition-colors"
           aria-label="Close quick view"
         >
           <X className="w-5 h-5" />
@@ -80,7 +80,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
               className="w-full h-full object-cover"
             />
             {product.badges && product.badges.length > 0 && (
-              <span className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider bg-[#4A0E1C] text-[#F8F0E2] border border-[#D8BD83]/40">
+              <span className="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-mono font-bold uppercase tracking-wider bg-[#4A0E1C] text-[#E8E2D8] border border-[#D8BD83]/40">
                 {product.badges[0]}
               </span>
             )}
@@ -179,7 +179,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
                       onClick={() => setSelectedSize(s)}
                       className={`min-w-10 h-9 px-3 text-xs font-medium rounded-none border transition-all ${
                         currentSize === s
-                          ? 'bg-[#4A0E1C] text-[#F8F0E2] border-[#4A0E1C]'
+                          ? 'bg-[#4A0E1C] text-[#E8E2D8] border-[#4A0E1C]'
                           : 'bg-white text-[#32141B] border-[#D8BD83]/50 hover:border-[#4A0E1C]'
                       }`}
                     >
@@ -204,7 +204,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
                       onClick={() => setSelectedVolume(v.size)}
                       className={`h-9 px-4 text-xs font-medium rounded-none border transition-all ${
                         currentVolume === v.size
-                          ? 'bg-[#4A0E1C] text-[#F8F0E2] border-[#4A0E1C]'
+                          ? 'bg-[#4A0E1C] text-[#E8E2D8] border-[#4A0E1C]'
                           : 'bg-white text-[#32141B] border-[#D8BD83]/50 hover:border-[#4A0E1C]'
                       }`}
                     >
@@ -251,7 +251,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({ product, onClose
               <button
                 onClick={handleAddToCart}
                 disabled={!product.inStock}
-                className="w-full py-3.5 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#F8F0E2] text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border border-[#D8BD83]/40 transition-colors shadow-sm disabled:opacity-50"
+                className="w-full py-3.5 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#E8E2D8] text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border border-[#D8BD83]/40 transition-colors shadow-sm disabled:opacity-50"
               >
                 <ShoppingBag className="w-4 h-4 text-[#D8BD83]" />
                 {product.inStock ? 'Add to Shopping Bag' : 'Out of Stock'}

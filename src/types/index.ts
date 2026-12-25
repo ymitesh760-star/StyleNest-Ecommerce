@@ -42,6 +42,7 @@ export interface Product {
   longevity?: string;
   inStock: boolean;
   stockCount: number;
+  affiliateUrl?: string;
   badges?: ('New' | 'Bestseller' | 'Sale')[];
   isTrending?: boolean;
   isNewArrival?: boolean;

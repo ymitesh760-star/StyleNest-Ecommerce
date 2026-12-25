@@ -5,7 +5,7 @@ import { LuxuryImage } from '../common/LuxuryImage';
 
 export const EditorialBanner: React.FC = () => {
   return (
-    <section className="py-20 lg:py-28 bg-[#F8F0E2] border-y border-[#D8BD83]/30">
+    <section className="py-20 lg:py-28 bg-[#E8E2D8] border-y border-[#D8BD83]/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
           
@@ -21,12 +21,12 @@ export const EditorialBanner: React.FC = () => {
             </div>
             
             {/* Editorial Label Tag */}
-            <div className="absolute -bottom-4 right-6 bg-[#2A0710] text-[#F8F0E2] px-5 py-3 shadow-2xl hidden sm:block border-l-2 border-[#D8BD83]">
+            <div className="absolute -bottom-4 right-6 bg-[#2A0710] text-[#E8E2D8] px-5 py-3 shadow-2xl hidden sm:block border-l-2 border-[#D8BD83]">
               <p className="text-[10px] uppercase tracking-widest text-[#D8BD83] font-bold flex items-center gap-1.5 font-mono">
                 <Sparkles className="w-3 h-3 text-[#D8BD83]" />
                 <span>Campaign Atelier</span>
               </p>
-              <p className="font-serif text-sm tracking-wide text-[#F8F0E2]">
+              <p className="font-serif text-sm tracking-wide text-[#E8E2D8]">
                 Autumn / Winter 2026 &bull; Milan Salone
               </p>
             </div>
@@ -52,14 +52,14 @@ export const EditorialBanner: React.FC = () => {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 to="/men"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#F8F0E2] hover:text-[#D8BD83] text-xs font-bold uppercase tracking-[0.2em] border border-[#D8BD83]/40 transition-all duration-300 shadow-md group"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#E8E2D8] hover:text-[#D8BD83] text-xs font-bold uppercase tracking-[0.2em] border border-[#D8BD83]/40 transition-all duration-300 shadow-md group"
               >
                 <span>Explore Menswear Atelier</span>
                 <ArrowRight className="w-4 h-4 text-[#D8BD83] group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
                 to="/shoes"
-                className="inline-flex items-center justify-center px-7 py-3.5 bg-transparent hover:bg-[#4A0E1C] text-[#32141B] hover:text-[#F8F0E2] text-xs font-bold uppercase tracking-[0.2em] border border-[#D8BD83]/70 hover:border-[#4A0E1C] transition-all duration-300"
+                className="inline-flex items-center justify-center px-7 py-3.5 bg-transparent hover:bg-[#4A0E1C] text-[#32141B] hover:text-[#E8E2D8] text-xs font-bold uppercase tracking-[0.2em] border border-[#D8BD83]/70 hover:border-[#4A0E1C] transition-all duration-300"
               >
                 Discover Footwear
               </Link>

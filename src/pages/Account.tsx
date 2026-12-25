@@ -217,7 +217,7 @@ export const Account: React.FC = () => {
             </p>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#F2E6D2] text-[#4A0E1C] border border-[#D8BD83]/50 rounded-none text-[10px] font-mono uppercase tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-[#4A0E1C]" />
-              STYLENEST &times; DRIPPY &bull; Privé Member Portal
+              STYLENEST &bull; Privé Member Portal
             </span>
           </div>
 
@@ -354,7 +354,7 @@ export const Account: React.FC = () => {
             <button
               type="submit"
               disabled={authLoading}
-              className="w-full py-3.5 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#F8F0E2] text-xs font-bold uppercase tracking-wider mt-2 disabled:opacity-50 border border-[#D8BD83]/40 transition-colors shadow-sm"
+              className="w-full py-3.5 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#E8E2D8] text-xs font-bold uppercase tracking-wider mt-2 disabled:opacity-50 border border-[#D8BD83]/40 transition-colors shadow-sm"
             >
               {authLoading
                 ? 'Processing...'
@@ -504,7 +504,7 @@ export const Account: React.FC = () => {
                       className="bg-white rounded-xs border border-[rgba(185,154,107,0.22)] shadow-sm overflow-hidden text-xs transition-shadow hover:shadow-md"
                     >
                       {/* Amazon-Style Order Header Bar */}
-                      <div className="p-4 sm:p-5 bg-[#F8F6F2] border-b border-[rgba(185,154,107,0.18)] grid grid-cols-2 sm:grid-cols-4 gap-4 items-center">
+                      <div className="p-4 sm:p-5 bg-[#E8E2D8] border-b border-[rgba(185,154,107,0.18)] grid grid-cols-2 sm:grid-cols-4 gap-4 items-center">
                         <div>
                           <span className="text-[10px] uppercase tracking-wider text-[#777777] font-bold block">
                             Order Placed
@@ -585,7 +585,7 @@ export const Account: React.FC = () => {
                         {!isReturnRequested && !isRefunded && (
                           <div className="w-full py-2">
                             <div className="flex items-center justify-between relative">
-                              <div className="absolute top-1/2 left-0 right-0 h-1 bg-[#F8F6F2] -translate-y-1/2 z-0">
+                              <div className="absolute top-1/2 left-0 right-0 h-1 bg-[#E8E2D8] -translate-y-1/2 z-0">
                                 <div
                                   className="h-full bg-emerald-600 transition-all duration-500"
                                   style={{
@@ -649,7 +649,7 @@ export const Account: React.FC = () => {
                                 <img
                                   src={item.image}
                                   alt={item.name}
-                                  className="w-14 h-18 object-cover rounded-xs bg-[#F8F6F2] border border-black/5"
+                                  className="w-14 h-18 object-cover rounded-xs bg-[#E8E2D8] border border-black/5"
                                 />
                                 <div className="space-y-0.5">
                                   <Link
@@ -697,7 +697,7 @@ export const Account: React.FC = () => {
 
                           <Link
                             to={`/order-confirmation/${order.orderNumber}`}
-                            className="w-full py-2.5 px-4 bg-[#F8F6F2] hover:bg-white border border-[rgba(185,154,107,0.2)] text-[#0A0A0A] rounded-xs font-semibold text-xs transition-colors flex items-center justify-center gap-2"
+                            className="w-full py-2.5 px-4 bg-[#E8E2D8] hover:bg-white border border-[rgba(185,154,107,0.2)] text-[#0A0A0A] rounded-xs font-semibold text-xs transition-colors flex items-center justify-center gap-2"
                           >
                             <Printer className="w-3.5 h-3.5 text-[#777777]" />
                             <span>View or Print Invoice</span>
@@ -732,7 +732,7 @@ export const Account: React.FC = () => {
                       </button>
                     </div>
 
-                    <div className="p-4 bg-[#F8F6F2] rounded-xs border border-[rgba(185,154,107,0.18)] space-y-1">
+                    <div className="p-4 bg-[#E8E2D8] rounded-xs border border-[rgba(185,154,107,0.18)] space-y-1">
                       <p className="text-xs font-bold text-[#0A0A0A]">
                         Carrier: {selectedOrderForTracking.courierPartner || 'BlueDart Apex Air Express'}
                       </p>
@@ -799,7 +799,7 @@ export const Account: React.FC = () => {
                       </button>
                     </div>
 
-                    <div className="p-3.5 bg-[#F8F6F2] rounded-xs border border-[rgba(185,154,107,0.18)] text-xs text-[#0A0A0A] space-y-1">
+                    <div className="p-3.5 bg-[#E8E2D8] rounded-xs border border-[rgba(185,154,107,0.18)] text-xs text-[#0A0A0A] space-y-1">
                       <p className="font-bold">Order #{selectedOrderForReturn.orderNumber}</p>
                       <p className="text-[#777777]">
                         Refund Amount: <strong className="text-[#0A0A0A]">₹{selectedOrderForReturn.total.toLocaleString('en-IN')}</strong>
@@ -817,7 +817,7 @@ export const Account: React.FC = () => {
                         <select
                           value={returnReason}
                           onChange={(e) => setReturnReason(e.target.value)}
-                          className="w-full bg-[#F8F6F2] border border-[rgba(185,154,107,0.3)] p-2.5 rounded-xs outline-none text-[#0A0A0A]"
+                          className="w-full bg-[#E8E2D8] border border-[rgba(185,154,107,0.3)] p-2.5 rounded-xs outline-none text-[#0A0A0A]"
                         >
                           <option value="Size does not fit properly">Size does not fit properly</option>
                           <option value="Fabric or shade does not match expectations">Fabric or shade does not match expectations</option>
@@ -834,7 +834,7 @@ export const Account: React.FC = () => {
                         <select
                           value={refundMode}
                           onChange={(e) => setRefundMode(e.target.value as any)}
-                          className="w-full bg-[#F8F6F2] border border-[rgba(185,154,107,0.3)] p-2.5 rounded-xs outline-none text-[#0A0A0A]"
+                          className="w-full bg-[#E8E2D8] border border-[rgba(185,154,107,0.3)] p-2.5 rounded-xs outline-none text-[#0A0A0A]"
                         >
                           <option value="Original Source">Refund to Original Payment Method (Instant)</option>
                           <option value="Bank Transfer (COD)">Bank Account / UPI Transfer (for COD)</option>
@@ -853,7 +853,7 @@ export const Account: React.FC = () => {
                             placeholder="e.g. yourname@okhdfcbank or 501002938491 (HDFC000123)"
                             value={refundUpiOrBank}
                             onChange={(e) => setRefundUpiOrBank(e.target.value)}
-                            className="w-full bg-[#F8F6F2] border border-[rgba(185,154,107,0.3)] p-2.5 rounded-xs outline-none text-[#0A0A0A]"
+                            className="w-full bg-[#E8E2D8] border border-[rgba(185,154,107,0.3)] p-2.5 rounded-xs outline-none text-[#0A0A0A]"
                           />
                         </div>
                       )}

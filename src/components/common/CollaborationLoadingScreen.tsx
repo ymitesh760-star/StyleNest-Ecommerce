@@ -32,11 +32,11 @@ export const CollaborationLoadingScreen: React.FC = () => {
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#F8F0E2] transition-opacity duration-500 select-none ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#E8E2D8] transition-opacity duration-500 select-none ${
         isFading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
       role="status"
-      aria-label="Loading STYLENEST × DRIPPY"
+      aria-label="Loading STYLENEST"
     >
       <div className="flex flex-col items-center animate-fade-in px-4">
         {/* Collaboration Logo Lockup */}

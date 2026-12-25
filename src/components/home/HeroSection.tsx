@@ -39,7 +39,7 @@ const SLIDES: SlideData[] = [
     ctaText: 'EXPLORE CAPSULE',
     ctaLink: '/new-arrivals',
     image: '/images/model-leaning.jpg',
-    imageAlt: 'STYLENEST × DRIPPY contemporary luxury streetwear campaign',
+    imageAlt: 'STYLENEST contemporary luxury streetwear campaign',
   },
   {
     id: 'atelier-archive',
@@ -80,7 +80,7 @@ export const HeroSection: React.FC = () => {
 
   return (
     <section 
-      className="relative w-full bg-[#F8F0E2] overflow-hidden border-b border-[#D8BD83]/30 select-none transition-colors duration-700"
+      className="relative w-full bg-[#E8E2D8] overflow-hidden border-b border-[#D8BD83]/30 select-none transition-colors duration-700"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       aria-label="Editorial Campaign Hero"
@@ -153,7 +153,7 @@ export const HeroSection: React.FC = () => {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 to={currentSlide.ctaLink}
-                className="inline-flex items-center justify-center gap-3 px-8 sm:px-10 py-4 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#F8F0E2] hover:text-[#D8BD83] text-xs font-bold uppercase tracking-[0.22em] border border-[#D8BD83]/40 hover:border-[#D8BD83] transition-all duration-300 shadow-md hover:shadow-xl active:scale-[0.99] group"
+                className="inline-flex items-center justify-center gap-3 px-8 sm:px-10 py-4 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#E8E2D8] hover:text-[#D8BD83] text-xs font-bold uppercase tracking-[0.22em] border border-[#D8BD83]/40 hover:border-[#D8BD83] transition-all duration-300 shadow-md hover:shadow-xl active:scale-[0.99] group"
               >
                 <span>{currentSlide.ctaText}</span>
                 <ArrowRight className="w-4 h-4 text-[#D8BD83] group-hover:translate-x-1.5 transition-transform" />
@@ -163,14 +163,14 @@ export const HeroSection: React.FC = () => {
               <div className="hidden sm:inline-flex items-center gap-1.5 ml-2">
                 <button
                   onClick={handlePrev}
-                  className="w-10 h-10 flex items-center justify-center border border-[#D8BD83]/40 hover:border-[#4A0E1C] bg-[#F2E6D2]/60 hover:bg-[#4A0E1C] text-[#32141B] hover:text-[#F8F0E2] transition-colors"
+                  className="w-10 h-10 flex items-center justify-center border border-[#D8BD83]/40 hover:border-[#4A0E1C] bg-[#F2E6D2]/60 hover:bg-[#4A0E1C] text-[#32141B] hover:text-[#E8E2D8] transition-colors"
                   aria-label="Previous Campaign Look"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={handleNext}
-                  className="w-10 h-10 flex items-center justify-center border border-[#D8BD83]/40 hover:border-[#4A0E1C] bg-[#F2E6D2]/60 hover:bg-[#4A0E1C] text-[#32141B] hover:text-[#F8F0E2] transition-colors"
+                  className="w-10 h-10 flex items-center justify-center border border-[#D8BD83]/40 hover:border-[#4A0E1C] bg-[#F2E6D2]/60 hover:bg-[#4A0E1C] text-[#32141B] hover:text-[#E8E2D8] transition-colors"
                   aria-label="Next Campaign Look"
                 >
                   <ChevronRight className="w-4 h-4" />

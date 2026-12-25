@@ -28,7 +28,7 @@ export const Cart: React.FC = () => {
   const navigate = useNavigate();
 
   React.useEffect(() => {
-    document.title = 'Shopping Bag | STYLENEST × DRIPPY';
+    document.title = 'Shopping Bag | STYLENEST';
     window.scrollTo(0, 0);
   }, []);
 
@@ -47,7 +47,7 @@ export const Cart: React.FC = () => {
 
   if (items.length === 0) {
     return (
-      <div className="max-w-4xl mx-auto px-4 sm:px-8 py-28 text-center bg-[#F8F0E2]">
+      <div className="max-w-4xl mx-auto px-4 sm:px-8 py-28 text-center bg-[#E8E2D8]">
         <div className="w-24 h-24 mx-auto rounded-none bg-[#4A0E1C] border border-[#D8BD83]/40 flex items-center justify-center text-[#D8BD83] mb-6 shadow-xl">
           <ShoppingBag className="w-10 h-10 stroke-[1.5]" />
         </div>
@@ -60,7 +60,7 @@ export const Cart: React.FC = () => {
         <p className="text-xs sm:text-sm text-[#89786C] max-w-md mx-auto mb-10 leading-relaxed font-normal">
           Explore our seasonal portfolios of handcrafted tailoring, Portuguese footwear, and Grasse-distilled extraits de parfum.
         </p>
-        <Link to="/men" className="px-10 py-4 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#F8F0E2] text-xs font-bold uppercase tracking-[0.2em] inline-block border border-[#D8BD83]/40 shadow-md">
+        <Link to="/men" className="px-10 py-4 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#E8E2D8] text-xs font-bold uppercase tracking-[0.2em] inline-block border border-[#D8BD83]/40 shadow-md">
           Discover The Collections
         </Link>
       </div>
@@ -68,7 +68,7 @@ export const Cart: React.FC = () => {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 lg:py-16 bg-[#F8F0E2]">
+    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 lg:py-16 bg-[#E8E2D8]">
       {/* Page Title & Breadcrumb Header */}
       <div className="border-b border-[#D8BD83]/30 pb-6 mb-8">
         <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-[#4A0E1C] font-bold block mb-1">
@@ -191,10 +191,10 @@ export const Cart: React.FC = () => {
           ))}
 
           {/* Complimentary Gift Box option */}
-          <div className="p-5 bg-gradient-to-r from-[#2A0710] to-[#1E050B] border border-[#D8BD83]/40 text-[#F8F0E2] flex items-start gap-3.5 shadow-md">
+          <div className="p-5 bg-gradient-to-r from-[#2A0710] to-[#1E050B] border border-[#D8BD83]/40 text-[#E8E2D8] flex items-start gap-3.5 shadow-md">
             <Gift className="w-5 h-5 text-[#D8BD83] shrink-0 mt-0.5" />
             <div className="flex-1">
-              <label className="flex items-center gap-2.5 cursor-pointer text-xs font-semibold uppercase tracking-wider text-[#F8F0E2]">
+              <label className="flex items-center gap-2.5 cursor-pointer text-xs font-semibold uppercase tracking-wider text-[#E8E2D8]">
                 <input
                   type="checkbox"
                   checked={includeGiftWrap}
@@ -247,12 +247,12 @@ export const Cart: React.FC = () => {
                       type="text"
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value)}
-                      placeholder="e.g. DRIPPY20, LUXE20"
+                      placeholder="e.g. LUXE20, LUXE20"
                       className="flex-1 px-3 py-2 text-xs border border-[#D8BD83]/50 focus:border-[#4A0E1C] outline-none uppercase font-mono tracking-wider bg-white text-[#32141B]"
                     />
                     <button
                       type="submit"
-                      className="px-4 py-2 bg-[#4A0E1C] text-[#F8F0E2] text-xs font-bold uppercase tracking-wider hover:bg-[#2A0710] transition-colors border border-[#D8BD83]/40"
+                      className="px-4 py-2 bg-[#4A0E1C] text-[#E8E2D8] text-xs font-bold uppercase tracking-wider hover:bg-[#2A0710] transition-colors border border-[#D8BD83]/40"
                     >
                       Apply
                     </button>
@@ -294,7 +294,7 @@ export const Cart: React.FC = () => {
             {/* Checkout Action Button */}
             <button
               onClick={() => navigate('/checkout')}
-              className="w-full py-4 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#F8F0E2] text-xs font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-2 border border-[#D8BD83]/40 shadow-md transition-colors"
+              className="w-full py-4 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#E8E2D8] text-xs font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-2 border border-[#D8BD83]/40 shadow-md transition-colors"
             >
               <span>Proceed to Checkout</span>
               <ArrowRight className="w-4 h-4 text-[#D8BD83]" />

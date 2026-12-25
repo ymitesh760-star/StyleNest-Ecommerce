@@ -143,7 +143,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                   onClick={() => toggleSize(sz)}
                   className={`px-3 py-1.5 text-[11px] font-medium border rounded-none transition-all ${
                     isSelected
-                      ? 'bg-[#4A0E1C] text-[#F8F0E2] border-[#4A0E1C] shadow-xs'
+                      ? 'bg-[#4A0E1C] text-[#E8E2D8] border-[#4A0E1C] shadow-xs'
                       : 'bg-white text-[#32141B] border-[#D8BD83]/40 hover:border-[#4A0E1C]'
                   }`}
                 >

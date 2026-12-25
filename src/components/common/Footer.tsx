@@ -85,7 +85,7 @@ export const Footer: React.FC = () => {
                 <Truck className="w-5 h-5 stroke-[1.5]" />
               </div>
               <div>
-                <h4 className="text-xs uppercase tracking-widest font-mono font-bold text-[#F8F0E2]">Complimentary Delivery</h4>
+                <h4 className="text-xs uppercase tracking-widest font-mono font-bold text-[#E8E2D8]">Complimentary Delivery</h4>
                 <p className="text-[11px] text-[#D8BD83]/70 mt-0.5">On all domestic orders above ₹1,999</p>
               </div>
             </div>
@@ -95,7 +95,7 @@ export const Footer: React.FC = () => {
                 <RefreshCw className="w-5 h-5 stroke-[1.5]" />
               </div>
               <div>
-                <h4 className="text-xs uppercase tracking-widest font-mono font-bold text-[#F8F0E2]">14-Day Returns</h4>
+                <h4 className="text-xs uppercase tracking-widest font-mono font-bold text-[#E8E2D8]">14-Day Returns</h4>
                 <p className="text-[11px] text-[#D8BD83]/70 mt-0.5">Complimentary door-step collection</p>
               </div>
             </div>
@@ -105,7 +105,7 @@ export const Footer: React.FC = () => {
                 <ShieldCheck className="w-5 h-5 stroke-[1.5]" />
               </div>
               <div>
-                <h4 className="text-xs uppercase tracking-widest font-mono font-bold text-[#F8F0E2]">Artisanal Provenance</h4>
+                <h4 className="text-xs uppercase tracking-widest font-mono font-bold text-[#E8E2D8]">Artisanal Provenance</h4>
                 <p className="text-[11px] text-[#D8BD83]/70 mt-0.5">Crafted in Italy, France, and India</p>
               </div>
             </div>
@@ -115,7 +115,7 @@ export const Footer: React.FC = () => {
                 <Headphones className="w-5 h-5 stroke-[1.5]" />
               </div>
               <div>
-                <h4 className="text-xs uppercase tracking-widest font-mono font-bold text-[#F8F0E2]">Private Concierge</h4>
+                <h4 className="text-xs uppercase tracking-widest font-mono font-bold text-[#E8E2D8]">Private Concierge</h4>
                 <p className="text-[11px] text-[#D8BD83]/70 mt-0.5">Styling & bespoke size advisory</p>
               </div>
             </div>
@@ -128,23 +128,23 @@ export const Footer: React.FC = () => {
               <div className="inline-block">
                 <BrandLogo layout="horizontal" size="lg" variant="light" />
               </div>
-              <p className="text-xs text-[#F8F0E2]/80 leading-relaxed max-w-sm">
-                STYLENEST &times; DRIPPY represents the revolutionary convergence of royal Indian couture and contemporary streetwear. Hand-loomed silks, bespoke zardozi embroidery, and heavyweight street architecture.
+              <p className="text-xs text-[#E8E2D8]/80 leading-relaxed max-w-sm">
+                STYLENEST represents the revolutionary convergence of royal Indian couture and contemporary streetwear. Hand-loomed silks, bespoke zardozi embroidery, and heavyweight street architecture.
               </p>
 
               {/* Newsletter Form */}
               <div className="pt-2">
-                <p className="text-xs uppercase tracking-widest font-mono font-bold text-[#F8F0E2] mb-1.5">
-                  Subscribe to STYLENEST &times; DRIPPY Drops
+                <p className="text-xs uppercase tracking-widest font-mono font-bold text-[#E8E2D8] mb-1.5">
+                  Subscribe to STYLENEST Drops
                 </p>
                 <p className="text-[11px] text-[#D8BD83]/70 mb-3">
-                  Receive private invitations to limited capsule drops, runway previews, and 20% off your inaugural order with code <strong>DRIPPY20</strong>.
+                  Receive private invitations to limited capsule drops, runway previews, and 20% off your inaugural order with code <strong>LUXE20</strong>.
                 </p>
 
                 {isSubscribed ? (
-                  <div className="flex items-center gap-2 p-3 bg-[#4A0E1C] border border-[#D8BD83]/40 text-[#F8F0E2] text-xs">
+                  <div className="flex items-center gap-2 p-3 bg-[#4A0E1C] border border-[#D8BD83]/40 text-[#E8E2D8] text-xs">
                     <CheckCircle2 className="w-4 h-4 text-[#D8BD83] shrink-0" />
-                    <span>Welcome to STYLENEST &times; DRIPPY. Use code <strong>DRIPPY20</strong> at checkout.</span>
+                    <span>Welcome to STYLENEST. Use code <strong>LUXE20</strong> at checkout.</span>
                   </div>
                 ) : (
                   <form onSubmit={handleSubscribe} className="space-y-1.5">
@@ -156,7 +156,7 @@ export const Footer: React.FC = () => {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="Enter your email address"
-                          className="w-full bg-[#1E050B] border border-[#D8BD83]/30 pl-9 pr-3 py-2.5 text-xs text-[#F8F0E2] placeholder:text-[#89786C] focus:border-[#D8BD83] outline-none transition-colors"
+                          className="w-full bg-[#1E050B] border border-[#D8BD83]/30 pl-9 pr-3 py-2.5 text-xs text-[#E8E2D8] placeholder:text-[#89786C] focus:border-[#D8BD83] outline-none transition-colors"
                         />
                       </div>
                       <button
@@ -174,7 +174,7 @@ export const Footer: React.FC = () => {
 
             {/* Col 2: Collections */}
             <div className="space-y-3">
-              <h4 className="text-xs uppercase tracking-widest font-mono font-bold text-[#F8F0E2]">Collections</h4>
+              <h4 className="text-xs uppercase tracking-widest font-mono font-bold text-[#E8E2D8]">Collections</h4>
               <ul className="space-y-2 text-xs">
                 <li><Link to="/men" className="hover:text-[#D8BD83] transition-colors">Contemporary Menswear</Link></li>
                 <li><Link to="/women" className="hover:text-[#D8BD83] transition-colors">Women&apos;s Atelier (Coming Soon)</Link></li>
@@ -187,7 +187,7 @@ export const Footer: React.FC = () => {
 
             {/* Col 3: Client Care */}
             <div className="space-y-3">
-              <h4 className="text-xs uppercase tracking-widest font-mono font-bold text-[#F8F0E2]">Client Concierge</h4>
+              <h4 className="text-xs uppercase tracking-widest font-mono font-bold text-[#E8E2D8]">Client Concierge</h4>
               <ul className="space-y-2 text-xs">
                 <li><Link to="/account" className="hover:text-[#D8BD83] transition-colors">My Orders & Tracking</Link></li>
                 <li><Link to="/account" className="hover:text-[#D8BD83] transition-colors">14-Day Returns & Refunds</Link></li>
@@ -203,7 +203,7 @@ export const Footer: React.FC = () => {
 
             {/* Col 4: The Maison */}
             <div className="space-y-3">
-              <h4 className="text-xs uppercase tracking-widest font-mono font-bold text-[#F8F0E2]">The Maison</h4>
+              <h4 className="text-xs uppercase tracking-widest font-mono font-bold text-[#E8E2D8]">The Maison</h4>
               <ul className="space-y-2 text-xs">
                 <li>
                   <button onClick={() => openPolicy('privacy')} className="hover:text-[#D8BD83] transition-colors text-left">
@@ -231,11 +231,11 @@ export const Footer: React.FC = () => {
             
             {/* Payment Method Badges */}
             <div className="flex items-center gap-2 text-[10px] font-bold tracking-wider">
-              <span className="px-2.5 py-1 bg-[#1E050B] border border-[#D8BD83]/30 text-[#F8F0E2]">VISA</span>
-              <span className="px-2.5 py-1 bg-[#1E050B] border border-[#D8BD83]/30 text-[#F8F0E2]">MASTERCARD</span>
-              <span className="px-2.5 py-1 bg-[#1E050B] border border-[#D8BD83]/30 text-[#F8F0E2]">RUPAY</span>
+              <span className="px-2.5 py-1 bg-[#1E050B] border border-[#D8BD83]/30 text-[#E8E2D8]">VISA</span>
+              <span className="px-2.5 py-1 bg-[#1E050B] border border-[#D8BD83]/30 text-[#E8E2D8]">MASTERCARD</span>
+              <span className="px-2.5 py-1 bg-[#1E050B] border border-[#D8BD83]/30 text-[#E8E2D8]">RUPAY</span>
               <span className="px-2.5 py-1 bg-[#1E050B] border border-[#D8BD83]/30 text-[#D8BD83]">UPI</span>
-              <span className="px-2.5 py-1 bg-[#1E050B] border border-[#D8BD83]/30 text-[#F8F0E2]">CASH ON DELIVERY</span>
+              <span className="px-2.5 py-1 bg-[#1E050B] border border-[#D8BD83]/30 text-[#E8E2D8]">CASH ON DELIVERY</span>
             </div>
           </div>
         </div>
@@ -244,7 +244,7 @@ export const Footer: React.FC = () => {
       {/* Policy View Modal */}
       {policyModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-          <div className="bg-[#F8F0E2] rounded-none max-w-lg w-full p-6 sm:p-8 shadow-2xl text-[#32141B] relative border border-[#D8BD83]">
+          <div className="bg-[#E8E2D8] rounded-none max-w-lg w-full p-6 sm:p-8 shadow-2xl text-[#32141B] relative border border-[#D8BD83]">
             <button
               onClick={() => setPolicyModal(null)}
               className="absolute top-4 right-4 text-[#89786C] hover:text-[#4A0E1C] p-1"
@@ -261,7 +261,7 @@ export const Footer: React.FC = () => {
             <div className="mt-6 pt-4 border-t border-[#D8BD83]/40 text-right">
               <button
                 onClick={() => setPolicyModal(null)}
-                className="bg-[#4A0E1C] text-[#F8F0E2] font-bold uppercase text-xs px-6 py-2.5 tracking-wider hover:bg-[#2A0710] border border-[#D8BD83]/40"
+                className="bg-[#4A0E1C] text-[#E8E2D8] font-bold uppercase text-xs px-6 py-2.5 tracking-wider hover:bg-[#2A0710] border border-[#D8BD83]/40"
               >
                 Close
               </button>

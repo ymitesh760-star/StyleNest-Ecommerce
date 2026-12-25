@@ -11,13 +11,13 @@ const ANNOUNCEMENTS = [
   },
   {
     prefix: 'HAUTE COUTURE DROP',
-    text: 'STYLENEST × DRIPPY Indian Couture Meets Contemporary Streetwear',
+    text: 'STYLENEST Indian Couture Meets Contemporary Streetwear',
     cta: 'Shop Now',
     link: '/men',
   },
   {
     prefix: 'PRIVÉ INVITATION',
-    text: 'Private Member Atelier Privilege — 20% Off With Code DRIPPY20',
+    text: 'Private Member Atelier Privilege — 20% Off With Code LUXE20',
     cta: 'Discover',
     link: '/shoes',
   },
@@ -51,7 +51,7 @@ export const AnnouncementBar: React.FC = () => {
 
   return (
     <div
-      className="bg-[#2A0710] text-[#F8F0E2] text-[10px] font-medium tracking-[0.22em] border-b border-[#4A0E1C]/60 select-none uppercase"
+      className="bg-[#2A0710] text-[#E8E2D8] text-[10px] font-medium tracking-[0.22em] border-b border-[#4A0E1C]/60 select-none uppercase"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       role="region"
@@ -74,7 +74,7 @@ export const AnnouncementBar: React.FC = () => {
             <ChevronLeft className="w-3 h-3" />
           </button>
           <span className="text-[#D8BD83] font-bold">{current.prefix}:</span>
-          <span className="truncate max-w-xs sm:max-w-md text-[#F8F0E2]/90">{current.text}</span>
+          <span className="truncate max-w-xs sm:max-w-md text-[#E8E2D8]/90">{current.text}</span>
           <button
             onClick={() => changeSlide((currentIndex + 1) % ANNOUNCEMENTS.length)}
             className="p-1 text-[#D8BD83]/60 hover:text-[#D8BD83] transition-colors"

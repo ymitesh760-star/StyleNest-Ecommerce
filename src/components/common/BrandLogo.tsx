@@ -183,7 +183,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   // Palette config
   const textPrimary =
     variant === 'light'
-      ? 'text-[#F8F0E2]'
+      ? 'text-[#E8E2D8]'
       : variant === 'gold'
       ? 'text-[#D8BD83]'
       : 'text-[#32141B]';
@@ -233,7 +233,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     const content = (
       <div
         className={`flex flex-col items-center text-center transition-all group ${className}`}
-        aria-label="STYLENEST × DRIPPY — Indian Couture Meets Streetwear"
+        aria-label="STYLENEST — Indian Couture Meets Streetwear"
       >
         {/* Top Minimal Ornamental Lotus Crest */}
         <CoutureOrnamentalCrest
@@ -262,29 +262,18 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         )}
 
         {/* Centered Collaboration Cross Symbol */}
-        <div className="flex items-center gap-2 my-1.5">
-          <span className="w-4 h-[1px] bg-[#B99A6B]/40" />
-          <span className={`font-serif italic text-[#B99A6B] font-light ${crossSizes[size]}`}>
-            &times;
-          </span>
-          <span className="w-4 h-[1px] bg-[#B99A6B]/40" />
-        </div>
-
-        {/* DRIPPY Streetwear Wordmark */}
-        <DrippyWordmark size={size} variant={variant} />
-
         {/* Tagline */}
         <span
           className={`font-mono text-[8px] sm:text-[9px] uppercase tracking-[0.22em] text-[#991B1B] font-bold mt-1.5 opacity-90`}
         >
-          Streetwear Atelier
+          Haute Couture Atelier
         </span>
       </div>
     );
 
     if (asLink) {
       return (
-        <Link to="/" className="inline-block focus:outline-none" title="STYLENEST × DRIPPY Home">
+        <Link to="/" className="inline-block focus:outline-none" title="STYLENEST Home">
           {content}
         </Link>
       );
@@ -303,8 +292,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           color={variant === 'light' ? '#FFFFFF' : '#0A0A0A'}
           accentColor={goldAccent}
         />
-        <span className="font-serif italic text-xs text-[#B99A6B]">&times;</span>
-        <span className="font-sans font-black text-xs text-[#991B1B] tracking-wider">DRIPPY</span>
+        <span className="font-serif font-bold text-xs tracking-widest">STYLENEST</span>
       </div>
     );
     if (asLink) {
@@ -323,7 +311,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   const horizontalContent = (
     <div
       className={`inline-flex items-center gap-2 sm:gap-3 transition-opacity hover:opacity-95 select-none ${className}`}
-      aria-label="STYLENEST × DRIPPY — Indian Couture"
+      aria-label="STYLENEST — Indian Couture"
     >
       {/* Left: Minimal Ornamental Crest */}
       <CoutureOrnamentalCrest
@@ -351,26 +339,12 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         )}
       </div>
 
-      {/* Centered Collaboration Cross Symbol */}
-      <span className={`font-serif italic text-[#B99A6B] font-light px-0.5 ${crossSizes[size]}`}>
-        &times;
-      </span>
-
-      {/* Center-Right: DRIPPY in Bold Dark Red Streetwear Lettering */}
-      <div className="flex flex-col items-start leading-none">
-        <DrippyWordmark size={size === 'sm' ? 'sm' : size === 'lg' || size === 'xl' ? 'lg' : 'md'} variant={variant} />
-        {showSubtitle && (
-          <span className="text-[7px] font-mono uppercase tracking-[0.2em] text-[#991B1B] font-bold mt-0.5 hidden sm:inline-block">
-            STREETWEAR
-          </span>
-        )}
-      </div>
     </div>
   );
 
   if (asLink) {
     return (
-      <Link to="/" className="inline-block focus:outline-none" title="STYLENEST × DRIPPY — Indian Couture Meets Streetwear">
+      <Link to="/" className="inline-block focus:outline-none" title="STYLENEST — Indian Couture Meets Streetwear">
         {horizontalContent}
       </Link>
     );

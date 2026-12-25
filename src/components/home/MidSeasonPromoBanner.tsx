@@ -12,7 +12,7 @@ export const MidSeasonPromoBanner: React.FC = () => {
           {/* Left: Editorial Narrative */}
           <div className="md:col-span-7 space-y-4">
             <span className="text-[11px] font-mono font-bold tracking-[0.25em] text-[#991B1B] uppercase block">
-              STYLENEST &times; DRIPPY &bull; CAPSULE DROP
+              STYLENEST &bull; CAPSULE DROP
             </span>
 
             <h2 className="font-sans font-black text-4xl sm:text-6xl lg:text-7xl tracking-[-0.03em] text-[#0A0A0A] uppercase leading-[0.95]">

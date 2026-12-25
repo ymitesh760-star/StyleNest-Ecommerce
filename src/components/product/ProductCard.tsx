@@ -98,10 +98,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                 key={badge}
                 className={`px-2 py-0.5 text-[9px] font-bold uppercase font-mono tracking-wider shadow-xs ${
                   badge === 'Sale'
-                    ? 'bg-[#4A0E1C] text-[#F8F0E2] border border-[#D8BD83]/40'
+                    ? 'bg-[#4A0E1C] text-[#E8E2D8] border border-[#D8BD83]/40'
                     : badge === 'Bestseller'
                     ? 'bg-[#2A0710] text-[#D8BD83] border border-[#D8BD83]/30'
-                    : 'bg-[#F8F0E2]/95 text-[#32141B] border border-[#D8BD83]/50 backdrop-blur-sm'
+                    : 'bg-[#E8E2D8]/95 text-[#32141B] border border-[#D8BD83]/50 backdrop-blur-sm'
                 }`}
               >
                 {badge}
@@ -117,7 +117,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           {/* Wishlist Button */}
           <button
             onClick={handleToggleWishlist}
-            className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-[#F8F0E2]/90 backdrop-blur-sm flex items-center justify-center text-[#4A0E1C] hover:text-[#991B1B] shadow-sm transition-all duration-200 hover:scale-110 active:scale-95 z-10 border border-[#D8BD83]/40"
+            className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-[#E8E2D8]/90 backdrop-blur-sm flex items-center justify-center text-[#4A0E1C] hover:text-[#991B1B] shadow-sm transition-all duration-200 hover:scale-110 active:scale-95 z-10 border border-[#D8BD83]/40"
             aria-label={isSaved ? 'Remove from wishlist' : 'Save to wishlist'}
           >
             <Heart className={`w-3.5 h-3.5 transition-colors ${isSaved ? 'fill-[#4A0E1C] text-[#4A0E1C]' : ''}`} />
@@ -127,14 +127,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           <div className="absolute inset-x-2.5 bottom-2.5 hidden sm:flex items-center gap-2 transition-all duration-300 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 z-10">
             <button
               onClick={() => setIsQuickViewOpen(true)}
-              className="flex-1 py-2.5 bg-[#F8F0E2]/95 backdrop-blur-sm text-[#32141B] hover:bg-[#4A0E1C] hover:text-[#F8F0E2] text-[11px] font-bold uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-1.5 border border-[#D8BD83]/50"
+              className="flex-1 py-2.5 bg-[#E8E2D8]/95 backdrop-blur-sm text-[#32141B] hover:bg-[#4A0E1C] hover:text-[#E8E2D8] text-[11px] font-bold uppercase tracking-wider shadow-md transition-all flex items-center justify-center gap-1.5 border border-[#D8BD83]/50"
             >
               <Eye className="w-3.5 h-3.5 text-[#D8BD83]" />
               <span>Quick View</span>
             </button>
             <button
               onClick={handleQuickAdd}
-              className="p-2.5 bg-[#4A0E1C] text-[#D8BD83] hover:bg-[#2A0710] hover:text-[#F8F0E2] shadow-md transition-all border border-[#D8BD83]/40"
+              className="p-2.5 bg-[#4A0E1C] text-[#D8BD83] hover:bg-[#2A0710] hover:text-[#E8E2D8] shadow-md transition-all border border-[#D8BD83]/40"
               title="Add to Shopping Bag"
             >
               <ShoppingBag className="w-4 h-4" />
@@ -209,15 +209,29 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               </span>
             </div>
 
-            {/* Direct ADD TO CART button */}
-            <button
-              onClick={handleQuickAdd}
-              className="mt-3 w-full py-2 px-3 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#F8F0E2] hover:text-[#D8BD83] rounded-none text-[11px] font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5 shadow-xs border border-[#D8BD83]/30 active:scale-[0.98]"
-              title="Add to Shopping Bag"
-            >
-              <ShoppingBag className="w-3.5 h-3.5" />
-              <span>Add to Bag</span>
-            </button>
+            {/* Direct ADD TO CART or Affiliate SHOP NOW button */}
+            {product.affiliateUrl ? (
+              <a
+                href={product.affiliateUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="mt-3 w-full py-2 px-3 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#E8E2D8] hover:text-[#D8BD83] rounded-none text-[11px] font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5 shadow-xs border border-[#D8BD83]/30 active:scale-[0.98]"
+                title="Buy on Partner Store"
+              >
+                <ShoppingBag className="w-3.5 h-3.5" />
+                <span>Shop Now</span>
+              </a>
+            ) : (
+              <button
+                onClick={handleQuickAdd}
+                className="mt-3 w-full py-2 px-3 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#E8E2D8] hover:text-[#D8BD83] rounded-none text-[11px] font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5 shadow-xs border border-[#D8BD83]/30 active:scale-[0.98]"
+                title="Add to Shopping Bag"
+              >
+                <ShoppingBag className="w-3.5 h-3.5" />
+                <span>Add to Bag</span>
+              </button>
+            )}
           </div>
         </div>
       </div>

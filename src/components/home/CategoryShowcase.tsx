@@ -39,7 +39,7 @@ export const CategoryShowcase: React.FC = () => {
   ];
 
   return (
-    <section id="category-portfolios" className="w-full bg-[#2A0710] text-[#F8F0E2] py-12 sm:py-16 border-y border-[#D8BD83]/30">
+    <section id="category-portfolios" className="w-full bg-[#2A0710] text-[#E8E2D8] py-12 sm:py-16 border-y border-[#D8BD83]/30">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {departments.map((dept) => (
@@ -60,7 +60,7 @@ export const CategoryShowcase: React.FC = () => {
 
               {/* Department Meta */}
               <div className="space-y-1">
-                <h3 className="font-serif font-bold text-sm sm:text-base tracking-wider uppercase text-[#F8F0E2] group-hover:text-[#D8BD83] transition-colors">
+                <h3 className="font-serif font-bold text-sm sm:text-base tracking-wider uppercase text-[#E8E2D8] group-hover:text-[#D8BD83] transition-colors">
                   {dept.title}
                 </h3>
                 <p className="text-[11px] text-[#D8BD83]/80 line-clamp-2 font-light leading-snug">

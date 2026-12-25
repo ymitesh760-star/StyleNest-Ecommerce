@@ -32,7 +32,7 @@ export const Admin: React.FC = () => {
   const toast = useToast();
 
   React.useEffect(() => {
-    document.title = 'STYLENEST × DRIPPY | Store Director Portal';
+    document.title = 'STYLENEST | Store Director Portal';
     window.scrollTo(0, 0);
   }, []);
 
@@ -64,7 +64,7 @@ export const Admin: React.FC = () => {
 
   // Product Form Fields
   const [formName, setFormName] = useState('');
-  const [formBrand, setFormBrand] = useState('STYLENEST × DRIPPY');
+  const [formBrand, setFormBrand] = useState('STYLENEST');
   const [formSku, setFormSku] = useState('');
   const [formCategory, setFormCategory] = useState<'men' | 'women' | 'shoes' | 'perfumes'>('men');
   const [formSubcategory, setFormSubcategory] = useState('Jackets');
@@ -81,6 +81,8 @@ export const Admin: React.FC = () => {
   const [formIsNewArrival, setFormIsNewArrival] = useState(true);
   const [formIsBestseller, setFormIsBestseller] = useState(false);
   const [formIsTrending, setFormIsTrending] = useState(false);
+  const [formAffiliateUrl, setFormAffiliateUrl] = useState('');
+  const [isFetchingUrl, setIsFetchingUrl] = useState(false);
 
   // Order Inspection & Dispatch Modal
   const [viewingOrderModal, setViewingOrderModal] = useState<Order | null>(null);
@@ -217,7 +219,7 @@ export const Admin: React.FC = () => {
   const handleOpenAddModal = () => {
     setEditingProduct(null);
     setFormName('');
-    setFormBrand('STYLENEST × DRIPPY');
+    setFormBrand('STYLENEST');
     setFormSku(`SND-${Math.floor(100 + Math.random() * 900)}`);
     setFormCategory('men');
     setFormSubcategory('Jackets');
@@ -232,6 +234,7 @@ export const Admin: React.FC = () => {
     setFormIsNewArrival(true);
     setFormIsBestseller(false);
     setFormIsTrending(false);
+    setFormAffiliateUrl('');
     setIsModalOpen(true);
   };
 
@@ -243,6 +246,7 @@ export const Admin: React.FC = () => {
     setFormSku(p.sku || `SN-${p.id.toUpperCase()}`);
     setFormCategory(p.category);
     setFormSubcategory(p.subcategory);
+    setFormAffiliateUrl(p.affiliateUrl || '');
     setFormPrice(p.price);
     setFormOriginalPrice(p.originalPrice);
     setFormStock(p.stockCount);
@@ -297,6 +301,47 @@ export const Admin: React.FC = () => {
   };
 
   // Save Product (Add or Edit)
+  const handleFetchFromUrl = async () => {
+    const targetUrl = formAffiliateUrl.trim();
+    if (!targetUrl) {
+      toast.error('URL Required', 'Please paste an Amazon, Flipkart, Myntra, or partner product URL.');
+      return;
+    }
+
+    setIsFetchingUrl(true);
+    try {
+      const res = await fetch('/api/fetch-product', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: targetUrl }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        toast.error('Fetch Failed', data.error || 'Could not fetch product details.');
+        return;
+      }
+
+      if (data.title) setFormName(data.title);
+      if (data.brand) setFormBrand(data.brand);
+      if (data.description) setFormDescription(data.description);
+      if (typeof data.price === 'number' && data.price > 0) setFormPrice(data.price);
+      if (data.image) setFormImages([data.image]);
+      if (data.affiliateUrl) setFormAffiliateUrl(data.affiliateUrl);
+
+      if (data.message) {
+        toast.info('Partial Import', data.message);
+      } else {
+        toast.success('Details Imported', 'Product metadata auto-filled. Review and save.');
+      }
+    } catch (err: any) {
+      console.error('Failed to fetch product URL:', err);
+      toast.error('Fetch Error', 'Ensure Vercel API routes are running (npm run dev:vercel).');
+    } finally {
+      setIsFetchingUrl(false);
+    }
+  };
+
   const handleSaveProduct = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -331,71 +376,83 @@ export const Admin: React.FC = () => {
 
     const primaryImage = activeImages[0];
 
-    if (editingProduct) {
-      const updated: Product = {
-        ...editingProduct,
-        name: formName,
-        brand: formBrand,
-        sku: formSku,
-        category: formCategory,
-        subcategory: formSubcategory,
-        price: formPrice,
-        originalPrice: formOriginalPrice,
-        stockCount: formStock,
-        inStock: formInStock && formStock > 0,
-        images: activeImages,
-        image: primaryImage,
-        imageUrl: primaryImage,
-        thumbnail: primaryImage,
-        description: formDescription,
-        sizes: sizes.length > 0 ? sizes : undefined,
-        colors: colors.length > 0 ? colors : undefined,
-        badges,
-        isNewArrival: formIsNewArrival,
-        isBestseller: formIsBestseller,
-        isTrending: formIsTrending,
-      };
-      await createOrUpdateProduct(updated);
-      toast.success('Product Updated', `${formName} has been revised successfully.`);
-    } else {
-      const newProd: Product = {
-        id: `prod-${Date.now()}`,
-        name: formName,
-        brand: formBrand,
-        sku: formSku,
-        category: formCategory,
-        subcategory: formSubcategory,
-        price: formPrice,
-        originalPrice: formOriginalPrice,
-        rating: 5.0,
-        reviewsCount: 1,
-        images: activeImages,
-        image: primaryImage,
-        imageUrl: primaryImage,
-        thumbnail: primaryImage,
-        description: formDescription,
-        inStock: formInStock && formStock > 0,
-        stockCount: formStock,
-        sizes: sizes.length > 0 ? sizes : undefined,
-        colors: colors.length > 0 ? colors : undefined,
-        badges,
-        isNewArrival: formIsNewArrival,
-        isBestseller: formIsBestseller,
-        isTrending: formIsTrending,
-        createdAt: new Date().toISOString(),
-      };
-      await createOrUpdateProduct(newProd);
-      toast.luxury('Creation Published', `${formName} added to the boutique catalog.`);
-    }
+    try {
+      if (editingProduct) {
+        const updated: Product = {
+          ...editingProduct,
+          name: formName,
+          brand: formBrand,
+          sku: formSku,
+          category: formCategory,
+          subcategory: formSubcategory,
+          price: formPrice,
+          originalPrice: formOriginalPrice,
+          stockCount: formStock,
+          inStock: formInStock && formStock > 0,
+          images: activeImages,
+          image: primaryImage,
+          imageUrl: primaryImage,
+          thumbnail: primaryImage,
+          description: formDescription,
+          sizes: sizes.length > 0 ? sizes : undefined,
+          colors: colors.length > 0 ? colors : undefined,
+          badges,
+          isNewArrival: formIsNewArrival,
+          isBestseller: formIsBestseller,
+          isTrending: formIsTrending,
+          affiliateUrl: formAffiliateUrl.trim() || undefined,
+        };
+        await createOrUpdateProduct(updated);
+        toast.success('Product Updated', `${formName} has been revised successfully.`);
+      } else {
+        const newProd: Product = {
+          id: `prod-${Date.now()}`,
+          name: formName,
+          brand: formBrand,
+          sku: formSku,
+          category: formCategory,
+          subcategory: formSubcategory,
+          price: formPrice,
+          originalPrice: formOriginalPrice,
+          rating: 5.0,
+          reviewsCount: 1,
+          images: activeImages,
+          image: primaryImage,
+          imageUrl: primaryImage,
+          thumbnail: primaryImage,
+          description: formDescription,
+          inStock: formInStock && formStock > 0,
+          stockCount: formStock,
+          sizes: sizes.length > 0 ? sizes : undefined,
+          colors: colors.length > 0 ? colors : undefined,
+          badges,
+          isNewArrival: formIsNewArrival,
+          isBestseller: formIsBestseller,
+          isTrending: formIsTrending,
+          affiliateUrl: formAffiliateUrl.trim() || undefined,
+          createdAt: new Date().toISOString(),
+        };
+        await createOrUpdateProduct(newProd);
+        toast.luxury('Creation Published', `${formName} added to the boutique catalog.`);
+      }
 
-    setIsModalOpen(false);
+      setIsModalOpen(false);
+    } catch (err: any) {
+      console.error('Failed to save product:', err);
+      toast.error('Save Failed', err?.message || 'Could not save product to Firestore. Check admin permissions.');
+    }
   };
 
   // Delete Product
   const handleDeleteProduct = async (id: string, name: string) => {
     if (confirm(`Are you sure you wish to decommission "${name}" from the boutique catalog?`)) {
-      await removeProduct(id);
-      toast.info('Product Removed', `${name} has been removed from catalog.`);
+      try {
+        await removeProduct(id);
+        toast.info('Product Removed', `${name} has been removed from catalog.`);
+      } catch (err: any) {
+        console.error('Failed to delete product:', err);
+        toast.error('Delete Failed', err?.message || 'Could not delete product from Firestore. Check admin permissions.');
+      }
     }
   };
 
@@ -406,8 +463,13 @@ export const Admin: React.FC = () => {
       stockCount: product.stockCount + 10,
       inStock: true,
     };
-    await createOrUpdateProduct(updated);
-    toast.success('Stock Replenished', `${product.name} stock increased to ${updated.stockCount} units.`);
+    try {
+      await createOrUpdateProduct(updated);
+      toast.success('Stock Replenished', `${product.name} stock increased to ${updated.stockCount} units.`);
+    } catch (err: any) {
+      console.error('Failed to restock product:', err);
+      toast.error('Restock Failed', err?.message || 'Could not update stock in Firestore.');
+    }
   };
 
   // Sync / Seed Catalog to Firestore
@@ -494,14 +556,14 @@ export const Admin: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#F8F0E2] min-h-screen">
+    <div className="bg-[#E8E2D8] min-h-screen">
     <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 lg:py-16 pb-28 font-sans">
       {/* Top Portal Masthead */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-black/10 mb-8 gap-4">
         <div>
           <span className="text-[10px] uppercase font-mono font-bold tracking-[0.25em] text-[#B99A6B] flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4 text-[#B99A6B]" />
-            <span>STYLENEST × DRIPPY • Director Atelier Operations</span>
+            <span>STYLENEST • Director Atelier Operations</span>
           </span>
           <h1 className="font-sans font-black text-3xl sm:text-4xl uppercase tracking-tight text-[#0A0A0A] mt-1">
             Store Director Dashboard
@@ -1279,6 +1341,30 @@ export const Admin: React.FC = () => {
             </div>
 
             <form onSubmit={handleSaveProduct} className="space-y-4">
+              {/* Import from Product Link (Affiliate / Partner URL) */}
+              <div className="p-3 bg-[#F4F0E8] border border-black/15 rounded-xs space-y-2">
+                <label className="block font-bold uppercase tracking-wider text-[10px] text-neutral-600">
+                  Import from Product Link (Amazon / Flipkart / Myntra / Affiliate URL)
+                </label>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="url"
+                    value={formAffiliateUrl}
+                    onChange={(e) => setFormAffiliateUrl(e.target.value)}
+                    placeholder="https://www.amazon.in/dp/..."
+                    className="flex-1 bg-white border border-black/20 p-2 text-xs text-[#0A0A0A] outline-none focus:border-black"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleFetchFromUrl}
+                    disabled={isFetchingUrl}
+                    className="px-4 py-2 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#E8E2D8] text-[10px] font-bold uppercase tracking-widest transition-colors disabled:opacity-50 shrink-0"
+                  >
+                    {isFetchingUrl ? 'Fetching...' : 'Fetch Details'}
+                  </button>
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block font-bold mb-1 uppercase tracking-wider text-[10px] text-neutral-500">
@@ -1303,7 +1389,7 @@ export const Admin: React.FC = () => {
                     required
                     value={formBrand}
                     onChange={(e) => setFormBrand(e.target.value)}
-                    placeholder="STYLENEST × DRIPPY"
+                    placeholder="STYLENEST"
                     className="w-full bg-[#F2E6D2] border border-black/20 p-2.5 text-xs text-[#0A0A0A] outline-none focus:border-black"
                   />
                 </div>

@@ -23,7 +23,7 @@ export const MobileBottomBar: React.FC = () => {
       {/* Pinned Mobile Luxury Bottom Bar (Strictly for mobile & small tablets) */}
       <nav
         aria-label="Mobile Navigation Dock"
-        className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-[#F8F0E2]/95 backdrop-blur-md border-t border-[#D8BD83]/35 shadow-[0_-4px_25px_rgba(74,14,28,0.06)] pb-[calc(env(safe-area-inset-bottom)+0.35rem)] pt-1.5 transition-all"
+        className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-[#E8E2D8]/95 backdrop-blur-md border-t border-[#D8BD83]/35 shadow-[0_-4px_25px_rgba(74,14,28,0.06)] pb-[calc(env(safe-area-inset-bottom)+0.35rem)] pt-1.5 transition-all"
       >
         <div className="max-w-md mx-auto px-4 flex items-center justify-around">
           {/* 1. Home */}
@@ -80,7 +80,7 @@ export const MobileBottomBar: React.FC = () => {
                 <div className="relative">
                   <Heart className={`w-5 h-5 stroke-[1.75] ${isActive ? 'text-[#4A0E1C] fill-[#4A0E1C]/20' : ''}`} />
                   {wishlistCount > 0 && (
-                    <span className="absolute -top-1.5 -right-2 bg-[#4A0E1C] text-[#F8F0E2] text-[8px] font-bold w-4 h-4 rounded-full flex items-center justify-center ring-1 ring-white">
+                    <span className="absolute -top-1.5 -right-2 bg-[#4A0E1C] text-[#E8E2D8] text-[8px] font-bold w-4 h-4 rounded-full flex items-center justify-center ring-1 ring-white">
                       {wishlistCount}
                     </span>
                   )}
@@ -100,7 +100,7 @@ export const MobileBottomBar: React.FC = () => {
             <div className="relative">
               <ShoppingBag className="w-5 h-5 stroke-[1.75]" />
               {itemCount > 0 && (
-                <span className="absolute -top-1.5 -right-2 bg-[#4A0E1C] text-[#D8BD83] text-[8px] font-bold w-4 h-4 rounded-full flex items-center justify-center ring-1 ring-[#F8F0E2] shadow-xs">
+                <span className="absolute -top-1.5 -right-2 bg-[#4A0E1C] text-[#D8BD83] text-[8px] font-bold w-4 h-4 rounded-full flex items-center justify-center ring-1 ring-[#E8E2D8] shadow-xs">
                   {itemCount}
                 </span>
               )}
@@ -120,7 +120,7 @@ export const MobileBottomBar: React.FC = () => {
             onClick={() => setIsCategoriesSheetOpen(false)}
             className="absolute inset-0 bg-[#2A0710]/60 backdrop-blur-sm"
           />
-          <div className="absolute bottom-0 inset-x-0 bg-[#F8F0E2] rounded-t-2xl shadow-2xl p-6 pb-12 max-h-[85vh] overflow-y-auto animate-slide-up border-t border-[#D8BD83]/40">
+          <div className="absolute bottom-0 inset-x-0 bg-[#E8E2D8] rounded-t-2xl shadow-2xl p-6 pb-12 max-h-[85vh] overflow-y-auto animate-slide-up border-t border-[#D8BD83]/40">
             <div className="flex items-center justify-between pb-4 border-b border-[#D8BD83]/30">
               <div>
                 <span className="text-[9px] uppercase font-mono tracking-[0.25em] text-[#4A0E1C] font-bold block">
@@ -157,7 +157,7 @@ export const MobileBottomBar: React.FC = () => {
                     <span className="text-[8px] uppercase font-mono tracking-wider text-[#D8BD83] font-bold block">
                       {cat.subtitle}
                     </span>
-                    <h4 className="font-serif text-base font-bold text-[#F8F0E2]">
+                    <h4 className="font-serif text-base font-bold text-[#E8E2D8]">
                       {cat.title}
                     </h4>
                   </div>
@@ -177,7 +177,7 @@ export const MobileBottomBar: React.FC = () => {
               <NavLink
                 to="/sale"
                 onClick={() => setIsCategoriesSheetOpen(false)}
-                className="flex items-center justify-between px-4 py-3 bg-[#4A0E1C] hover:bg-[#2A0710] rounded-none text-xs font-semibold uppercase tracking-wider text-[#F8F0E2] border border-[#D8BD83]/40"
+                className="flex items-center justify-between px-4 py-3 bg-[#4A0E1C] hover:bg-[#2A0710] rounded-none text-xs font-semibold uppercase tracking-wider text-[#E8E2D8] border border-[#D8BD83]/40"
               >
                 <span>The Archive (Privileged Sale)</span>
                 <span className="text-[#D8BD83]">&rarr;</span>

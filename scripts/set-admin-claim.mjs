@@ -54,14 +54,16 @@ if (!keyPath || !fs.existsSync(keyPath)) {
   console.log('corporate authorized director emails in firestore.rules and AuthContext:');
   console.log('  - admin@stylenest.com');
   console.log('  - director@stylenest.com');
-  console.log('  - miteshyadav7575@gmail.com\n');
+  console.log('  - miteshyadav7575@gmail.com');
+  console.log('  - stylenest.admin26@gmail.com\n');
   process.exit(1);
 }
 
 // Dynamically load firebase-admin
-let admin;
+let initializeApp, cert, getApps, getAuth;
 try {
-  admin = (await import('firebase-admin')).default;
+  ({ initializeApp, cert, getApps } = await import('firebase-admin/app'));
+  ({ getAuth } = await import('firebase-admin/auth'));
 } catch (err) {
   console.error('⚠️  firebase-admin package is not installed.\n');
   console.log('To provision custom claims from your terminal, run:');
@@ -72,32 +74,34 @@ try {
 
 const serviceAccount = JSON.parse(fs.readFileSync(keyPath, 'utf8'));
 
-if (!admin.apps.length) {
-  admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount),
+if (!getApps().length) {
+  initializeApp({
+    credential: cert(serviceAccount),
     projectId: 'stylenest-65f02'
   });
 }
+
+const adminAuth = getAuth();
 
 async function run() {
   try {
     let user;
     if (targetIdentifier.includes('@')) {
-      user = await admin.auth().getUserByEmail(targetIdentifier.trim());
+      user = await adminAuth.getUserByEmail(targetIdentifier.trim());
     } else {
-      user = await admin.auth().getUser(targetIdentifier.trim());
+      user = await adminAuth.getUser(targetIdentifier.trim());
     }
 
     console.log(`Found Firebase user: ${user.email} (${user.uid})`);
     console.log('Current claims:', user.customClaims || {});
 
     // Set custom claim { admin: true }
-    await admin.auth().setCustomUserClaims(user.uid, {
+    await adminAuth.setCustomUserClaims(user.uid, {
       ...user.customClaims,
       admin: true
     });
 
-    const updatedUser = await admin.auth().getUser(user.uid);
+    const updatedUser = await adminAuth.getUser(user.uid);
     console.log('\n🎉 SUCCESS! Custom claim updated.');
     console.log(`User: ${updatedUser.email}`);
     console.log('New custom claims:', updatedUser.customClaims);

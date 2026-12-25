@@ -97,7 +97,8 @@ service cloud.firestore {
           request.auth.token.email.matches('.*admin.*@stylenest\\.com') ||
           request.auth.token.email == 'admin@stylenest.com' ||
           request.auth.token.email == 'director@stylenest.com' ||
-          request.auth.token.email == 'miteshyadav7575@gmail.com'
+          request.auth.token.email == 'miteshyadav7575@gmail.com' ||
+          request.auth.token.email == 'stylenest.admin26@gmail.com'
         ))
       );
     }

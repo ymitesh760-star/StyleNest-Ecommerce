@@ -15,7 +15,7 @@ export const Wishlist: React.FC = () => {
   const [selectedProductForModal, setSelectedProductForModal] = useState<Product | null>(null);
 
   React.useEffect(() => {
-    document.title = 'Saved Wishlist | STYLENEST × DRIPPY';
+    document.title = 'Saved Wishlist | STYLENEST';
     window.scrollTo(0, 0);
   }, []);
 
@@ -36,7 +36,7 @@ export const Wishlist: React.FC = () => {
 
   if (wishlist.length === 0) {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-24 text-center bg-[#F8F0E2]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-24 text-center bg-[#E8E2D8]">
         <div className="w-20 h-20 mx-auto rounded-none bg-[#4A0E1C] border border-[#D8BD83]/40 flex items-center justify-center text-[#D8BD83] mb-6 shadow-md">
           <Heart className="w-8 h-8 text-[#D8BD83]" />
         </div>
@@ -54,7 +54,7 @@ export const Wishlist: React.FC = () => {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 lg:py-16 bg-[#F8F0E2]">
+    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 lg:py-16 bg-[#E8E2D8]">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-6 border-b border-[#D8BD83]/30 mb-8">
         <div>
@@ -132,7 +132,7 @@ export const Wishlist: React.FC = () => {
             <div className="p-4 pt-0">
               <button
                 onClick={() => handleMoveToBag(product)}
-                className="w-full py-2.5 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#F8F0E2] text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border border-[#D8BD83]/40 transition-colors shadow-xs"
+                className="w-full py-2.5 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#E8E2D8] text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border border-[#D8BD83]/40 transition-colors shadow-xs"
               >
                 <ShoppingBag className="w-3.5 h-3.5 text-[#D8BD83]" />
                 <span>Move to Bag</span>

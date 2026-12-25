@@ -68,12 +68,12 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
   return (
     <div className="fixed inset-0 z-50 flex flex-col justify-start bg-[#2A0710]/85 backdrop-blur-md animate-fade-in">
       {/* Top Search Header */}
-      <div className="bg-[#F8F0E2] border-b border-[#D8BD83]/40 shadow-xl py-6 px-4 sm:px-8">
+      <div className="bg-[#E8E2D8] border-b border-[#D8BD83]/40 shadow-xl py-6 px-4 sm:px-8">
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center justify-between pb-4">
             <span className="text-[10px] uppercase font-mono tracking-widest text-[#4A0E1C] font-bold flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-[#D8BD83]" />
-              STYLENEST &times; DRIPPY Global Search
+              STYLENEST Global Search
             </span>
             <button
               onClick={onClose}
@@ -116,7 +116,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
                   navigate(`/search?q=${encodeURIComponent(term)}`);
                   onClose();
                 }}
-                className="px-3 py-1 bg-[#F2E6D2] hover:bg-[#4A0E1C] hover:text-[#F8F0E2] border border-[#D8BD83]/40 text-[#32141B] text-xs transition-colors rounded-none tracking-wide"
+                className="px-3 py-1 bg-[#F2E6D2] hover:bg-[#4A0E1C] hover:text-[#E8E2D8] border border-[#D8BD83]/40 text-[#32141B] text-xs transition-colors rounded-none tracking-wide"
               >
                 {term}
               </button>
@@ -149,9 +149,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
                   <div
                     key={product.id}
                     onClick={() => handleSelectProduct(product.id)}
-                    className="flex items-center gap-4 p-2.5 hover:bg-[#F8F6F2] border border-transparent hover:border-[rgba(185,154,107,0.2)] transition-all rounded-xs cursor-pointer group"
+                    className="flex items-center gap-4 p-2.5 hover:bg-[#E8E2D8] border border-transparent hover:border-[rgba(185,154,107,0.2)] transition-all rounded-xs cursor-pointer group"
                   >
-                    <div className="w-16 h-20 bg-[#F8F6F2] overflow-hidden shrink-0 rounded-xs border border-black/5">
+                    <div className="w-16 h-20 bg-[#E8E2D8] overflow-hidden shrink-0 rounded-xs border border-black/5">
                       <img
                         src={product.images[0]}
                         alt={product.name}

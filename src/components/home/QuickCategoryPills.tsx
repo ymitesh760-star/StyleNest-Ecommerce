@@ -24,8 +24,8 @@ export const QuickCategoryPills: React.FC = () => {
             to={c.path}
             className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-1.5 border text-xs font-bold tracking-wider uppercase transition-all duration-200 hover:scale-[1.02] active:scale-95 ${
               c.isSale
-                ? 'bg-[#4A0E1C] text-[#F8F0E2] border-[#D8BD83]/50 hover:bg-[#2A0710]'
-                : 'bg-[#F8F0E2] text-[#32141B] border-[#D8BD83]/40 hover:border-[#4A0E1C] hover:bg-white shadow-xs'
+                ? 'bg-[#4A0E1C] text-[#E8E2D8] border-[#D8BD83]/50 hover:bg-[#2A0710]'
+                : 'bg-[#E8E2D8] text-[#32141B] border-[#D8BD83]/40 hover:border-[#4A0E1C] hover:bg-white shadow-xs'
             }`}
           >
             <span className="text-[10px] font-bold tracking-wider">{c.name}</span>

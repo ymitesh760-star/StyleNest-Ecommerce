@@ -9,7 +9,7 @@ export const TrustBadgesSection: React.FC = () => {
           
           {/* 1. Fast Delivery */}
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-none border border-[#D8BD83] bg-[#F8F0E2] flex items-center justify-center text-[#4A0E1C] shrink-0 shadow-xs">
+            <div className="w-11 h-11 rounded-none border border-[#D8BD83] bg-[#E8E2D8] flex items-center justify-center text-[#4A0E1C] shrink-0 shadow-xs">
               <Truck className="w-5 h-5 stroke-[1.75]" />
             </div>
             <div>
@@ -24,7 +24,7 @@ export const TrustBadgesSection: React.FC = () => {
 
           {/* 2. Easy Returns */}
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-none border border-[#D8BD83] bg-[#F8F0E2] flex items-center justify-center text-[#4A0E1C] shrink-0 shadow-xs">
+            <div className="w-11 h-11 rounded-none border border-[#D8BD83] bg-[#E8E2D8] flex items-center justify-center text-[#4A0E1C] shrink-0 shadow-xs">
               <RotateCcw className="w-5 h-5 stroke-[1.75]" />
             </div>
             <div>
@@ -39,7 +39,7 @@ export const TrustBadgesSection: React.FC = () => {
 
           {/* 3. Quality Assured */}
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-none border border-[#D8BD83] bg-[#F8F0E2] flex items-center justify-center text-[#4A0E1C] shrink-0 shadow-xs">
+            <div className="w-11 h-11 rounded-none border border-[#D8BD83] bg-[#E8E2D8] flex items-center justify-center text-[#4A0E1C] shrink-0 shadow-xs">
               <ShieldCheck className="w-5 h-5 stroke-[1.75]" />
             </div>
             <div>
@@ -54,7 +54,7 @@ export const TrustBadgesSection: React.FC = () => {
 
           {/* 4. Secure Payment */}
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-none border border-[#D8BD83] bg-[#F8F0E2] flex items-center justify-center text-[#4A0E1C] shrink-0 shadow-xs">
+            <div className="w-11 h-11 rounded-none border border-[#D8BD83] bg-[#E8E2D8] flex items-center justify-center text-[#4A0E1C] shrink-0 shadow-xs">
               <Lock className="w-5 h-5 stroke-[1.75]" />
             </div>
             <div>

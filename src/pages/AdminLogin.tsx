@@ -18,7 +18,7 @@ export const AdminLogin: React.FC = () => {
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
 
   useEffect(() => {
-    document.title = 'Store Director Sign In | STYLENEST × DRIPPY';
+    document.title = 'Store Director Sign In | STYLENEST';
     window.scrollTo(0, 0);
   }, []);
 
@@ -78,7 +78,7 @@ export const AdminLogin: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-4 py-16 sm:py-24 bg-[#F8F0E2]">
+    <div className="min-h-[80vh] flex items-center justify-center px-4 py-16 sm:py-24 bg-[#E8E2D8]">
       <div className="max-w-md w-full bg-[#FDFBF7] border border-[#D8BD83]/40 p-8 sm:p-10 shadow-2xl space-y-6">
         <div className="text-center space-y-2">
           <div className="flex justify-center mb-1">
@@ -93,7 +93,7 @@ export const AdminLogin: React.FC = () => {
             Store Director Atelier
           </h1>
           <p className="text-xs text-[#89786C] leading-relaxed">
-            Role-based administrative portal for STYLENEST &times; DRIPPY. Authenticate to manage the catalog, orders, and clients.
+            Role-based administrative portal for STYLENEST. Authenticate to manage the catalog, orders, and clients.
           </p>
         </div>
 
@@ -162,7 +162,7 @@ export const AdminLogin: React.FC = () => {
           <button
             type="submit"
             disabled={isLoading || isGoogleLoading}
-            className="w-full py-3.5 bg-[#4A0E1C] hover:bg-[#2A0710] disabled:bg-neutral-400 text-[#F8F0E2] text-xs font-bold uppercase tracking-widest border border-[#D8BD83]/40 transition-all shadow-sm active:scale-[0.99] flex items-center justify-center gap-2"
+            className="w-full py-3.5 bg-[#4A0E1C] hover:bg-[#2A0710] disabled:bg-neutral-400 text-[#E8E2D8] text-xs font-bold uppercase tracking-widest border border-[#D8BD83]/40 transition-all shadow-sm active:scale-[0.99] flex items-center justify-center gap-2"
           >
             {isLoading ? (
               <>

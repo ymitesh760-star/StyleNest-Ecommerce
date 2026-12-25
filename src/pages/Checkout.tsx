@@ -158,7 +158,7 @@ export const Checkout: React.FC = () => {
         clearCart();
         setIsProcessing(false);
 
-        toast.luxury('Order Placed Successfully', `Thank you for choosing STYLENEST × DRIPPY. Order #${finalOrder.orderNumber} confirmed.`);
+        toast.luxury('Order Placed Successfully', `Thank you for choosing STYLENEST. Order #${finalOrder.orderNumber} confirmed.`);
         navigate(`/order-confirmation/${finalOrder.orderNumber}`, { state: { order: finalOrder } });
       };
 
@@ -216,7 +216,7 @@ export const Checkout: React.FC = () => {
         key: razorpayKey,
         amount: orderData.amount,
         currency: orderData.currency,
-        name: 'STYLENEST × DRIPPY',
+        name: 'STYLENEST',
         description: `Order #${orderNumber}`,
         order_id: orderData.order_id,
         prefill: {
@@ -287,7 +287,7 @@ export const Checkout: React.FC = () => {
   }
 
   return (
-    <div className="bg-[#F8F0E2] min-h-screen">
+    <div className="bg-[#E8E2D8] min-h-screen">
     <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 lg:py-16">
       {/* Checkout Progress Stepper */}
       <div className="max-w-2xl mx-auto mb-12">

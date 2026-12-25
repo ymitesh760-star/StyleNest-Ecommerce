@@ -35,7 +35,7 @@ export const App: React.FC = () => {
         <ProductProvider>
           <CartProvider>
             <WishlistProvider>
-              <div className="flex flex-col min-h-screen bg-[#F8F0E2] selection:bg-[#4A0E1C] selection:text-[#F8F0E2] font-sans">
+              <div className="flex flex-col min-h-screen bg-[#E8E2D8] selection:bg-[#4A0E1C] selection:text-[#E8E2D8] font-sans">
                 <CollaborationLoadingScreen />
                 <Navbar />
                 <CartDrawer />
@@ -44,7 +44,7 @@ export const App: React.FC = () => {
                   <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/men" element={<CategoryPage forcedCategory="men" />} />
-                    <Route path="/women" element={<WomensComingSoon />} />
+                    <Route path="/women" element={<CategoryPage forcedCategory="women" />} />
                     <Route path="/shoes" element={<CategoryPage forcedCategory="shoes" />} />
                     <Route path="/perfumes" element={<CategoryPage forcedCategory="perfumes" />} />
                     <Route path="/new-arrivals" element={<CategoryPage forcedCategory="new-arrivals" />} />

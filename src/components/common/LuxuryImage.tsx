@@ -12,7 +12,7 @@ const DEFAULT_FALLBACK_SVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.
 
 export const LuxuryImage: React.FC<LuxuryImageProps> = ({
   src,
-  alt = 'STYLENEST × DRIPPY Luxury Creation',
+  alt = 'STYLENEST Luxury Creation',
   className = '',
   containerClassName = '',
   fallbackSrc = FALLBACK_IMAGES.default,

@@ -238,7 +238,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedCategory }) =>
           <span className="text-xs uppercase font-mono tracking-[0.25em] text-[#D8BD83] font-bold block mb-1">
             {meta.subtitle}
           </span>
-          <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-3 text-[#F8F0E2]">
+          <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-3 text-[#E8E2D8]">
             {meta.title}
           </h1>
           <p className="text-xs sm:text-sm text-[#D8BD83]/80 max-w-xl font-normal leading-relaxed">
@@ -248,13 +248,13 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ forcedCategory }) =>
       </div>
 
       {/* 2. Top Controls Bar: Count, In-Collection Search, Filter Trigger, Sort Dropdown */}
-      <div className="sticky top-[69px] z-30 bg-[#F8F0E2]/95 backdrop-blur-md border-b border-[#D8BD83]/30 py-3 shadow-xs">
+      <div className="sticky top-[69px] z-30 bg-[#E8E2D8]/95 backdrop-blur-md border-b border-[#D8BD83]/30 py-3 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
           {/* Left: Product Count & Filter Drawer Toggle for Mobile */}
           <div className="flex items-center justify-between w-full sm:w-auto gap-4">
             <button
               onClick={() => setIsMobileFilterOpen(true)}
-              className="lg:hidden flex items-center gap-2 px-3.5 py-1.5 bg-[#4A0E1C] text-[#F8F0E2] text-xs font-semibold uppercase tracking-wider border border-[#D8BD83]/40"
+              className="lg:hidden flex items-center gap-2 px-3.5 py-1.5 bg-[#4A0E1C] text-[#E8E2D8] text-xs font-semibold uppercase tracking-wider border border-[#D8BD83]/40"
             >
               <SlidersHorizontal className="w-3.5 h-3.5 text-[#D8BD83]" />
               <span>Filters {activeFiltersCount > 0 ? `(${activeFiltersCount})` : ''}</span>

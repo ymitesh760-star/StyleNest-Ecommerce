@@ -12,7 +12,7 @@ export const SearchResults: React.FC = () => {
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
 
   React.useEffect(() => {
-    document.title = `Search: "${query}" | STYLENEST × DRIPPY`;
+    document.title = `Search: "${query}" | STYLENEST`;
     window.scrollTo(0, 0);
   }, [query]);
 
@@ -120,7 +120,7 @@ export const SearchResults: React.FC = () => {
               onClick={() => setCategoryFilter(cat)}
               className={`px-3.5 py-1 text-xs font-semibold uppercase tracking-wider rounded-none border transition-all ${
                 categoryFilter === cat
-                  ? 'bg-[#4A0E1C] text-[#F8F0E2] border-[#4A0E1C] shadow-xs'
+                  ? 'bg-[#4A0E1C] text-[#E8E2D8] border-[#4A0E1C] shadow-xs'
                   : 'bg-white text-[#32141B] border-[#D8BD83]/40 hover:border-[#4A0E1C]'
               }`}
             >
@@ -161,7 +161,7 @@ export const SearchResults: React.FC = () => {
           </p>
 
           <div className="flex flex-wrap justify-center gap-3">
-            <Link to="/men" className="px-6 py-2.5 bg-[#4A0E1C] text-[#F8F0E2] text-xs font-bold uppercase tracking-wider hover:bg-[#2A0710] border border-[#D8BD83]/40 transition-colors">
+            <Link to="/men" className="px-6 py-2.5 bg-[#4A0E1C] text-[#E8E2D8] text-xs font-bold uppercase tracking-wider hover:bg-[#2A0710] border border-[#D8BD83]/40 transition-colors">
               Explore Menswear
             </Link>
             <Link to="/shoes" className="px-6 py-2.5 bg-white border border-[#D8BD83]/50 text-[#32141B] text-xs font-bold uppercase tracking-wider hover:bg-[#F2E6D2] transition-colors">

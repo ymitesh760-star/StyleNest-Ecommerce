@@ -40,7 +40,7 @@ export const OrderConfirmation: React.FC = () => {
         particleCount: 80,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#D8BD83', '#4A0E1C', '#F8F0E2', '#651C2D'],
+        colors: ['#D8BD83', '#4A0E1C', '#E8E2D8', '#651C2D'],
       });
     } catch (e) {
       console.error(e);
@@ -49,7 +49,7 @@ export const OrderConfirmation: React.FC = () => {
 
   if (!order) {
     return (
-      <div className="min-h-[60vh] bg-[#F8F0E2] flex items-center justify-center">
+      <div className="min-h-[60vh] bg-[#E8E2D8] flex items-center justify-center">
         <div className="max-w-4xl mx-auto px-4 py-20 text-center">
           <h2 className="font-serif text-3xl font-bold text-[#32141B] mb-3">Order Not Found</h2>
           <p className="text-xs text-[#89786C] mb-6">We could not locate this order record.</p>
@@ -64,7 +64,7 @@ export const OrderConfirmation: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#F8F0E2] min-h-screen">
+    <div className="bg-[#E8E2D8] min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-8 py-12 lg:py-20 pb-28">
 
         {/* Success Badge & Headline */}
@@ -111,7 +111,7 @@ export const OrderConfirmation: React.FC = () => {
             <div className="flex items-center gap-3">
               <button
                 onClick={handlePrint}
-                className="px-3 py-1.5 bg-[#F8F0E2] border border-[#D8BD83]/40 text-xs text-[#32141B] rounded-sm hover:border-[#4A0E1C] flex items-center gap-1.5 transition-colors font-medium"
+                className="px-3 py-1.5 bg-[#E8E2D8] border border-[#D8BD83]/40 text-xs text-[#32141B] rounded-sm hover:border-[#4A0E1C] flex items-center gap-1.5 transition-colors font-medium"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Print Invoice</span>

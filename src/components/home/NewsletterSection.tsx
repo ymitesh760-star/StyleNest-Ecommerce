@@ -33,25 +33,25 @@ export const NewsletterSection: React.FC = () => {
       setIsSubmitting(false);
       setIsSubscribed(true);
       toast.luxury(
-        'Welcome to STYLENEST × DRIPPY Privé',
-        res.message || 'You have been enrolled in our private client circle. Your 20% privilege code is DRIPPY20.'
+        'Welcome to STYLENEST Privé',
+        res.message || 'You have been enrolled in our private client circle. Your 20% privilege code is LUXE20.'
       );
     }).catch(() => {
       setIsSubmitting(false);
       setIsSubscribed(true);
       toast.luxury(
-        'Welcome to STYLENEST × DRIPPY Privé',
-        'You have been enrolled in our private client circle. Your 20% privilege code is DRIPPY20.'
+        'Welcome to STYLENEST Privé',
+        'You have been enrolled in our private client circle. Your 20% privilege code is LUXE20.'
       );
     });
   };
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-8 my-8">
-      <div className="bg-[#F8F0E2] border border-[#D8BD83]/50 rounded-none p-8 sm:p-14 text-center max-w-3xl mx-auto shadow-md relative overflow-hidden">
+      <div className="bg-[#E8E2D8] border border-[#D8BD83]/50 rounded-none p-8 sm:p-14 text-center max-w-3xl mx-auto shadow-md relative overflow-hidden">
         {/* Subtle decorative background watermark */}
         <span className="font-serif italic text-6xl sm:text-7xl text-[#4A0E1C]/[0.04] select-none absolute -bottom-6 -right-6 pointer-events-none tracking-tight">
-          STYLENEST &times; DRIPPY
+          STYLENEST
         </span>
 
         <div className="relative z-10 max-w-xl mx-auto space-y-4">
@@ -61,12 +61,12 @@ export const NewsletterSection: React.FC = () => {
           </div>
 
           <h2 className="font-serif text-2xl sm:text-4xl tracking-tight uppercase text-[#32141B] font-bold">
-            Join STYLENEST &times; DRIPPY Drop List
+            Join STYLENEST Drop List
           </h2>
 
           <p className="text-xs sm:text-sm text-[#89786C] leading-relaxed font-normal">
             Receive private salon access to collaborative drops, exclusive couture releases, 
-            and 20% off your inaugural acquisition with code <strong className="text-[#4A0E1C] font-semibold">DRIPPY20</strong>.
+            and 20% off your inaugural acquisition with code <strong className="text-[#4A0E1C] font-semibold">LUXE20</strong>.
           </p>
 
           {isSubscribed ? (
@@ -87,7 +87,7 @@ export const NewsletterSection: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-8 py-3 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#F8F0E2] text-xs font-bold uppercase tracking-[0.2em] border border-[#D8BD83]/40 transition-colors disabled:opacity-50"
+                  className="px-8 py-3 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#E8E2D8] text-xs font-bold uppercase tracking-[0.2em] border border-[#D8BD83]/40 transition-colors disabled:opacity-50"
                 >
                   {isSubmitting ? 'Enrolling...' : 'Join Privé'}
                 </button>

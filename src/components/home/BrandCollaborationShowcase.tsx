@@ -6,7 +6,7 @@ import { LuxuryImage } from '../common/LuxuryImage';
 
 export const BrandCollaborationShowcase: React.FC = () => {
   return (
-    <section className="w-full bg-[#F8F0E2] py-16 sm:py-24 border-y border-[#D8BD83]/30 relative overflow-hidden">
+    <section className="w-full bg-[#E8E2D8] py-16 sm:py-24 border-y border-[#D8BD83]/30 relative overflow-hidden">
       {/* Subtle Architectural Watermark */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden opacity-25 z-0">
         <span className="font-serif italic text-[13vw] font-bold text-[#4A0E1C]/[0.05] tracking-widest leading-none">
@@ -43,14 +43,14 @@ export const BrandCollaborationShowcase: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-12">
           
           {/* Pillar 1: Zardozi Meets Heavyweight Terry */}
-          <div className="bg-[#F8F0E2] p-6 sm:p-8 border border-[#D8BD83]/40 hover:border-[#4A0E1C] transition-all duration-300 group shadow-xs">
+          <div className="bg-[#E8E2D8] p-6 sm:p-8 border border-[#D8BD83]/40 hover:border-[#4A0E1C] transition-all duration-300 group shadow-xs">
             <div className="aspect-[4/5] bg-[#EFE7D7] overflow-hidden mb-6 relative">
               <LuxuryImage
                 src="https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=800&q=80"
                 alt="Zardozi Embroidered Streetwear Bomber"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <span className="absolute top-3 left-3 px-2 py-0.5 bg-[#4A0E1C] text-[#F8F0E2] text-[9px] font-mono font-bold uppercase tracking-wider border border-[#D8BD83]/30">
+              <span className="absolute top-3 left-3 px-2 py-0.5 bg-[#4A0E1C] text-[#E8E2D8] text-[9px] font-mono font-bold uppercase tracking-wider border border-[#D8BD83]/30">
                 LOOK 01
               </span>
             </div>
@@ -73,7 +73,7 @@ export const BrandCollaborationShowcase: React.FC = () => {
           </div>
 
           {/* Pillar 2: Pure Silk Street Utility */}
-          <div className="bg-[#F8F0E2] p-6 sm:p-8 border border-[#D8BD83]/40 hover:border-[#4A0E1C] transition-all duration-300 group shadow-xs">
+          <div className="bg-[#E8E2D8] p-6 sm:p-8 border border-[#D8BD83]/40 hover:border-[#4A0E1C] transition-all duration-300 group shadow-xs">
             <div className="aspect-[4/5] bg-[#EFE7D7] overflow-hidden mb-6 relative">
               <LuxuryImage
                 src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80"
@@ -103,14 +103,14 @@ export const BrandCollaborationShowcase: React.FC = () => {
           </div>
 
           {/* Pillar 3: Heavyweight Boxy Tee */}
-          <div className="bg-[#F8F0E2] p-6 sm:p-8 border border-[#D8BD83]/40 hover:border-[#4A0E1C] transition-all duration-300 group shadow-xs">
+          <div className="bg-[#E8E2D8] p-6 sm:p-8 border border-[#D8BD83]/40 hover:border-[#4A0E1C] transition-all duration-300 group shadow-xs">
             <div className="aspect-[4/5] bg-[#EFE7D7] overflow-hidden mb-6 relative">
               <LuxuryImage
                 src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80"
                 alt="Chanderi Jacquard Oversized Tee"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <span className="absolute top-3 left-3 px-2 py-0.5 bg-[#4A0E1C] text-[#F8F0E2] text-[9px] font-mono font-bold uppercase tracking-wider border border-[#D8BD83]/30">
+              <span className="absolute top-3 left-3 px-2 py-0.5 bg-[#4A0E1C] text-[#E8E2D8] text-[9px] font-mono font-bold uppercase tracking-wider border border-[#D8BD83]/30">
                 LOOK 03
               </span>
             </div>
@@ -138,7 +138,7 @@ export const BrandCollaborationShowcase: React.FC = () => {
         <div className="text-center">
           <Link
             to="/new-arrivals"
-            className="inline-flex items-center gap-3 px-8 py-3.5 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#F8F0E2] hover:text-[#D8BD83] text-xs font-bold uppercase tracking-[0.2em] border border-[#D8BD83]/40 transition-all duration-300 shadow-md group"
+            className="inline-flex items-center gap-3 px-8 py-3.5 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#E8E2D8] hover:text-[#D8BD83] text-xs font-bold uppercase tracking-[0.2em] border border-[#D8BD83]/40 transition-all duration-300 shadow-md group"
           >
             <span>Explore The Complete Capsule Drop</span>
             <ArrowRight className="w-4 h-4 text-[#D8BD83] group-hover:translate-x-1.5 transition-transform" />

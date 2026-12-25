@@ -141,7 +141,7 @@ export async function saveProduct(product: Product): Promise<void> {
   try {
     const docRef = doc(db, PRODUCTS_COLLECTION, normalized.id);
     // Write both images array and backward-compatible single image fields
-    const payload = {
+    const rawPayload = {
       ...normalized,
       images: normalized.images,
       image: normalized.images[0],
@@ -150,6 +150,9 @@ export async function saveProduct(product: Product): Promise<void> {
       stock: normalized.stockCount,
       updatedAt: new Date().toISOString()
     };
+    const payload = Object.fromEntries(
+      Object.entries(rawPayload).filter(([, value]) => value !== undefined)
+    );
     await setDoc(docRef, payload, { merge: true });
     console.info(`[StyleNest] Product ${normalized.id} synced to Firestore with consistent image schema.`);
   } catch (error) {
