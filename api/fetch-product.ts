@@ -24,9 +24,42 @@ const extractAsin = (url: string): string | undefined => {
   return match?.[1]?.toUpperCase();
 };
 
+const resolveRedirectsManually = async (startUrl: string): Promise<string> => {
+  let current = startUrl;
+  for (let i = 0; i < 5; i++) {
+    try {
+      const res = await fetch(current, {
+        method: 'HEAD',
+        redirect: 'manual',
+        headers: {
+          'User-Agent':
+            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+        },
+      });
+      const location = res.headers.get('location');
+      if (location && res.status >= 300 && res.status < 400) {
+        current = new URL(location, current).toString();
+        continue;
+      }
+      break;
+    } catch {
+      break;
+    }
+  }
+  const asin = extractAsin(current);
+  if (asin && /amazon\./i.test(current)) {
+    const hostMatch = current.match(/^https?:\/\/([^/]+)/i);
+    const host = hostMatch?.[1] || 'www.amazon.in';
+    return `https://${host}/dp/${asin}`;
+  }
+  return current;
+};
+
 const fetchViaMicrolink = async (targetUrl: string) => {
   try {
-    const res = await fetch(`https://api.microlink.io?url=${encodeURIComponent(targetUrl)}`);
+    const res = await fetch(
+      `https://api.microlink.io?url=${encodeURIComponent(targetUrl)}&meta=true`
+    );
     if (!res.ok) return null;
     const json = await res.json();
     const data = json?.data;
@@ -76,7 +109,10 @@ export default async function handler(req: any, res: any) {
   const timeout = setTimeout(() => controller.abort(), 8000);
 
   try {
-    const response = await fetch(originalAffiliateUrl, {
+    const resolvedUrl = await resolveRedirectsManually(originalAffiliateUrl);
+    const asin = extractAsin(resolvedUrl);
+
+    const response = await fetch(resolvedUrl, {
       redirect: 'follow',
       signal: controller.signal,
       headers: {
@@ -91,9 +127,7 @@ export default async function handler(req: any, res: any) {
     });
     clearTimeout(timeout);
 
-    const finalUrl = response.url || originalAffiliateUrl;
-    const asin = extractAsin(finalUrl);
-
+    const finalUrl = response.url || resolvedUrl;
     let title = '';
     let image = '';
     let description = '';
@@ -102,8 +136,7 @@ export default async function handler(req: any, res: any) {
 
     const html = response.ok ? await response.text() : '';
     const isBotBlocked =
-      !response.ok ||
-      /robot check|captcha|automated access/i.test(html);
+      !response.ok || /robot check|captcha|automated access/i.test(html);
 
     if (!isBotBlocked && html) {
       title = extractMeta(html, 'og:title') || extractMeta(html, 'twitter:title');
@@ -150,7 +183,6 @@ export default async function handler(req: any, res: any) {
       }
     }
 
-    // Fallback to Microlink if direct fetch was blocked or yielded no title/image
     if (isBotBlocked || (!title && !image)) {
       const ml = await fetchViaMicrolink(finalUrl);
       if (ml) {
@@ -175,7 +207,7 @@ export default async function handler(req: any, res: any) {
       affiliateUrl: originalAffiliateUrl,
       partial: stillEmpty,
       message: stillEmpty
-        ? 'Store bot protection blocked automated extraction. Your affiliate link is saved—please paste the direct product URL (e.g. amazon.in/dp/...) or fill in the details manually.'
+        ? `Bot protection blocked extraction for ${finalUrl}. Your affiliate link is saved—please fill in the details manually.`
         : undefined,
     });
   } catch (err: any) {
@@ -185,7 +217,7 @@ export default async function handler(req: any, res: any) {
       affiliateUrl: originalAffiliateUrl,
       message:
         err?.name === 'AbortError'
-          ? 'Request timed out. Your affiliate link is saved—please paste the direct product URL or enter details manually.'
+          ? 'Request timed out. Your affiliate link is saved—please enter details manually.'
           : 'Could not auto-fetch metadata from this URL. Your affiliate link is saved—please enter details manually.',
     });
   }
