@@ -209,15 +209,29 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               </span>
             </div>
 
-            {/* Direct ADD TO CART button */}
-            <button
-              onClick={handleQuickAdd}
-              className="mt-3 w-full py-2 px-3 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#E8E2D8] hover:text-[#D8BD83] rounded-none text-[11px] font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5 shadow-xs border border-[#D8BD83]/30 active:scale-[0.98]"
-              title="Add to Shopping Bag"
-            >
-              <ShoppingBag className="w-3.5 h-3.5" />
-              <span>Add to Bag</span>
-            </button>
+            {/* Direct ADD TO CART or Affiliate SHOP NOW button */}
+            {product.affiliateUrl ? (
+              <a
+                href={product.affiliateUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="mt-3 w-full py-2 px-3 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#E8E2D8] hover:text-[#D8BD83] rounded-none text-[11px] font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5 shadow-xs border border-[#D8BD83]/30 active:scale-[0.98]"
+                title="Buy on Partner Store"
+              >
+                <ShoppingBag className="w-3.5 h-3.5" />
+                <span>SHOP NOW</span>
+              </a>
+            ) : (
+              <button
+                onClick={handleQuickAdd}
+                className="mt-3 w-full py-2 px-3 bg-[#4A0E1C] hover:bg-[#2A0710] text-[#E8E2D8] hover:text-[#D8BD83] rounded-none text-[11px] font-bold uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-1.5 shadow-xs border border-[#D8BD83]/30 active:scale-[0.98]"
+                title="Add to Shopping Bag"
+              >
+                <ShoppingBag className="w-3.5 h-3.5" />
+                <span>Add to Bag</span>
+              </button>
+            )}
           </div>
         </div>
       </div>

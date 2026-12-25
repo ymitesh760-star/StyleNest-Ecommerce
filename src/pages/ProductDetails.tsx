@@ -666,38 +666,79 @@ export const ProductDetails: React.FC = () => {
               </p>
             )}
 
-            {/* Action Buttons: Add to Bag, Buy Now, Wishlist */}
+            {/* Action Buttons: Affiliate Partner Store or Internal Bag/Checkout */}
             <div ref={mainActionsRef} className="space-y-3 pt-3">
-              <div className="flex gap-3">
-                <button
-                  onClick={handleAddToCart}
-                  disabled={!product.inStock}
-                  className="btn-primary flex-1 py-4 flex items-center justify-center gap-2 group"
-                >
-                  <ShoppingBag className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
-                  <span>{product.inStock ? 'Add to Shopping Bag' : 'Sold Out'}</span>
-                </button>
-                
-                <button
-                  onClick={() => toggleWishlist(product)}
-                  className={`p-4 border rounded-sm transition-all duration-200 ${
-                    isSaved
-                      ? 'border-rose-600 bg-rose-50 text-rose-600'
-                      : 'border-elan-300 hover:border-elan-950 text-elan-800'
-                  }`}
-                  aria-label={isSaved ? 'Remove from wishlist' : 'Save to wishlist'}
-                >
-                  <Heart className={`w-5 h-5 transition-transform duration-200 active:scale-125 ${isSaved ? 'fill-current' : ''}`} />
-                </button>
-              </div>
+              {product.affiliateUrl ? (
+                <>
+                  <div className="flex gap-3">
+                    <a
+                      href={product.affiliateUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary flex-1 py-4 flex items-center justify-center gap-2 group"
+                    >
+                      <ShoppingBag className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
+                      <span>
+                        {/amazon\.|amzn\.to|link\.amazon/i.test(product.affiliateUrl)
+                          ? 'BUY ON AMAZON'
+                          : /flipkart\.|fkrt\.it/i.test(product.affiliateUrl)
+                            ? 'BUY ON FLIPKART'
+                            : /myntra\./i.test(product.affiliateUrl)
+                              ? 'BUY ON MYNTRA'
+                              : 'SHOP NOW'}
+                      </span>
+                    </a>
 
-              <button
-                onClick={handleBuyNow}
-                disabled={!product.inStock}
-                className="btn-gold w-full py-4 text-center font-bold tracking-wider-luxury text-xs shadow-luxury hover:shadow-luxury-hover"
-              >
-                Proceed to Checkout with 1-Click
-              </button>
+                    <button
+                      onClick={() => toggleWishlist(product)}
+                      className={`p-4 border rounded-sm transition-all duration-200 ${
+                        isSaved
+                          ? 'border-rose-600 bg-rose-50 text-rose-600'
+                          : 'border-elan-300 hover:border-elan-950 text-elan-800'
+                      }`}
+                      aria-label={isSaved ? 'Remove from wishlist' : 'Save to wishlist'}
+                    >
+                      <Heart className={`w-5 h-5 transition-transform duration-200 active:scale-125 ${isSaved ? 'fill-current' : ''}`} />
+                    </button>
+                  </div>
+                  <p className="text-[11px] text-elan-500 italic">
+                    Secure checkout &amp; delivery fulfilled by the partner store.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <div className="flex gap-3">
+                    <button
+                      onClick={handleAddToCart}
+                      disabled={!product.inStock}
+                      className="btn-primary flex-1 py-4 flex items-center justify-center gap-2 group"
+                    >
+                      <ShoppingBag className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
+                      <span>{product.inStock ? 'Add to Shopping Bag' : 'Sold Out'}</span>
+                    </button>
+
+                    <button
+                      onClick={() => toggleWishlist(product)}
+                      className={`p-4 border rounded-sm transition-all duration-200 ${
+                        isSaved
+                          ? 'border-rose-600 bg-rose-50 text-rose-600'
+                          : 'border-elan-300 hover:border-elan-950 text-elan-800'
+                      }`}
+                      aria-label={isSaved ? 'Remove from wishlist' : 'Save to wishlist'}
+                    >
+                      <Heart className={`w-5 h-5 transition-transform duration-200 active:scale-125 ${isSaved ? 'fill-current' : ''}`} />
+                    </button>
+                  </div>
+
+                  <button
+                    onClick={handleBuyNow}
+                    disabled={!product.inStock}
+                    className="btn-gold w-full py-4 text-center font-bold tracking-wider-luxury text-xs shadow-luxury hover:shadow-luxury-hover"
+                  >
+                    Proceed to Checkout with 1-Click
+                  </button>
+                </>
+              )}
             </div>
 
             {/* Amazon-style Delivery & Refund Highlights */}
