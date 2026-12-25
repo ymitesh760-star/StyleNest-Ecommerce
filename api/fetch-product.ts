@@ -24,6 +24,20 @@ const extractAsin = (url: string): string | undefined => {
   return match?.[1]?.toUpperCase();
 };
 
+const extractSlugTitle = (url: string): string => {
+  const match = url.match(/amazon\.[^/]+\/([^/?#]+)\/dp\/[A-Z0-9]{10}/i);
+  if (!match?.[1]) return '';
+  return decodeURIComponent(match[1]).replace(/-/g, ' ').trim();
+};
+
+const stripAmazonQuery = (url: string): string => {
+  const slugMatch = url.match(/^(https?:\/\/[^/]+\/[^/?#]+\/dp\/[A-Z0-9]{10})/i);
+  if (slugMatch?.[1]) return slugMatch[1];
+  const dpMatch = url.match(/^(https?:\/\/[^/]+\/dp\/[A-Z0-9]{10})/i);
+  if (dpMatch?.[1]) return dpMatch[1];
+  return url.split('?')[0];
+};
+
 const resolveRedirectsManually = async (startUrl: string): Promise<string> => {
   let current = startUrl;
   for (let i = 0; i < 5; i++) {
@@ -46,11 +60,8 @@ const resolveRedirectsManually = async (startUrl: string): Promise<string> => {
       break;
     }
   }
-  const asin = extractAsin(current);
-  if (asin && /amazon\./i.test(current)) {
-    const hostMatch = current.match(/^https?:\/\/([^/]+)/i);
-    const host = hostMatch?.[1] || 'www.amazon.in';
-    return `https://${host}/dp/${asin}`;
+  if (/amazon\./i.test(current)) {
+    return stripAmazonQuery(current);
   }
   return current;
 };
@@ -193,8 +204,13 @@ export default async function handler(req: any, res: any) {
       }
     }
 
+    const cleanFinalUrl = /amazon\./i.test(finalUrl) ? stripAmazonQuery(finalUrl) : finalUrl.split('?')[0];
+    if (!title) {
+      title = extractSlugTitle(cleanFinalUrl);
+    }
+
     const numericPrice = priceStr ? Number(String(priceStr).replace(/[^0-9.]/g, '')) : undefined;
-    const stillEmpty = !title && !image;
+    const stillMissingDetails = !image || !numericPrice;
 
     return res.status(200).json({
       title,
@@ -203,11 +219,13 @@ export default async function handler(req: any, res: any) {
       brand,
       price: numericPrice && !Number.isNaN(numericPrice) ? Math.round(numericPrice) : undefined,
       asin,
-      resolvedUrl: finalUrl,
+      resolvedUrl: cleanFinalUrl,
       affiliateUrl: originalAffiliateUrl,
-      partial: stillEmpty,
-      message: stillEmpty
-        ? `Bot protection blocked extraction for ${finalUrl}. Your affiliate link is saved—please fill in the details manually.`
+      partial: stillMissingDetails,
+      message: stillMissingDetails
+        ? title
+          ? `Extracted product name from ${cleanFinalUrl}. Please add image and price manually.`
+          : `Bot protection blocked extraction for ${cleanFinalUrl}. Your affiliate link is saved—please fill in the details manually.`
         : undefined,
     });
   } catch (err: any) {
