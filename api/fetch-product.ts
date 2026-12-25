@@ -5,6 +5,7 @@ const decodeHtml = (str: string) =>
     .replace(/&#39;/g, "'")
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
     .trim();
 
 const extractMeta = (html: string, key: string): string => {
@@ -66,6 +67,49 @@ const resolveRedirectsManually = async (startUrl: string): Promise<string> => {
   return current;
 };
 
+const extractAmazonHtmlFields = (html: string) => {
+  let title = '';
+  let image = '';
+  let priceStr = '';
+
+  // Title: #productTitle
+  const prodTitleMatch = html.match(/id=["']productTitle["'][^>]*>([\s\S]*?)<\/span>/i);
+  if (prodTitleMatch?.[1]) {
+    title = decodeHtml(prodTitleMatch[1]);
+  }
+
+  // Price: .a-price .a-offscreen, #priceblock_ourprice, #priceblock_dealprice, data-a-color="price"
+  const pricePatterns = [
+    /data-a-color=["']price["'][^>]*>[\s\S]*?<span[^>]*class=["'][^"']*a-offscreen[^"']*["'][^>]*>([^<]+)<\/span>/i,
+    /class=["'][^"']*a-price[^"']*["'][^>]*>[\s\S]*?<span[^>]*class=["'][^"']*a-offscreen[^"']*["'][^>]*>([^<]+)<\/span>/i,
+    /id=["']priceblock_ourprice["'][^>]*>([^<]+)<\/span>/i,
+    /id=["']priceblock_dealprice["'][^>]*>([^<]+)<\/span>/i,
+  ];
+  for (const re of pricePatterns) {
+    const m = html.match(re);
+    if (m?.[1]) {
+      priceStr = decodeHtml(m[1]);
+      break;
+    }
+  }
+
+  // Image: #landingImage (data-old-hires or src) or colorImages hiRes/large
+  const landingTag = html.match(/<img[^>]+id=["']landingImage["'][^>]*>/i)?.[0];
+  if (landingTag) {
+    const hiRes = landingTag.match(/data-old-hires=["']([^"']+)["']/i)?.[1];
+    const src = landingTag.match(/\ssrc=["']([^"']+)["']/i)?.[1];
+    image = hiRes || src || '';
+  }
+
+  if (!image) {
+    const hiResJson = html.match(/"hiRes"\s*:\s*"(https:[^"]+)"/i)?.[1];
+    const largeJson = html.match(/"large"\s*:\s*"(https:[^"]+)"/i)?.[1];
+    image = hiResJson || largeJson || '';
+  }
+
+  return { title, image, priceStr };
+};
+
 const fetchViaMicrolink = async (targetUrl: string) => {
   try {
     const res = await fetch(
@@ -84,6 +128,20 @@ const fetchViaMicrolink = async (targetUrl: string) => {
   } catch {
     return null;
   }
+};
+
+const verifyAmazonAsinImage = async (asin: string): Promise<string> => {
+  const candidate = `https://images-na.ssl-images-amazon.com/images/P/${asin}.01.LZZZZZZZ.jpg`;
+  try {
+    const res = await fetch(candidate, { method: 'HEAD' });
+    const length = Number(res.headers.get('content-length') || 0);
+    if (res.ok && length > 1000) {
+      return candidate;
+    }
+  } catch {
+    // Ignore
+  }
+  return '';
 };
 
 export default async function handler(req: any, res: any) {
@@ -117,28 +175,35 @@ export default async function handler(req: any, res: any) {
 
   const originalAffiliateUrl = parsedUrl.toString();
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
+  const timeout = setTimeout(() => controller.abort(), 10000);
 
   try {
     const resolvedUrl = await resolveRedirectsManually(originalAffiliateUrl);
     const asin = extractAsin(resolvedUrl);
 
-    const response = await fetch(resolvedUrl, {
+    const scraperApiKey = process.env.SCRAPER_API_KEY?.trim();
+    const fetchTarget = scraperApiKey
+      ? `https://api.scraperapi.com?api_key=${scraperApiKey}&url=${encodeURIComponent(resolvedUrl)}&country_code=in`
+      : resolvedUrl;
+
+    const response = await fetch(fetchTarget, {
       redirect: 'follow',
       signal: controller.signal,
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
-        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        'Accept-Language': 'en-IN,en;q=0.9',
-        'Upgrade-Insecure-Requests': '1',
-        'Sec-Fetch-Dest': 'document',
-        'Sec-Fetch-Mode': 'navigate',
-      },
+      headers: scraperApiKey
+        ? undefined
+        : {
+            'User-Agent':
+              'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+            Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+            'Accept-Language': 'en-IN,en;q=0.9',
+            'Upgrade-Insecure-Requests': '1',
+            'Sec-Fetch-Dest': 'document',
+            'Sec-Fetch-Mode': 'navigate',
+          },
     });
     clearTimeout(timeout);
 
-    const finalUrl = response.url || resolvedUrl;
+    const finalUrl = scraperApiKey ? resolvedUrl : response.url || resolvedUrl;
     let title = '';
     let image = '';
     let description = '';
@@ -150,20 +215,23 @@ export default async function handler(req: any, res: any) {
       !response.ok || /robot check|captcha|automated access/i.test(html);
 
     if (!isBotBlocked && html) {
-      title = extractMeta(html, 'og:title') || extractMeta(html, 'twitter:title');
+      const amz = extractAmazonHtmlFields(html);
+      title = amz.title || extractMeta(html, 'og:title') || extractMeta(html, 'twitter:title');
       if (!title) {
         const titleTag = html.match(/<title[^>]*>([^<]+)<\/title>/i);
         if (titleTag?.[1]) title = decodeHtml(titleTag[1]);
       }
 
-      image = extractMeta(html, 'og:image') || extractMeta(html, 'twitter:image');
+      image = amz.image || extractMeta(html, 'og:image') || extractMeta(html, 'twitter:image');
       description =
         extractMeta(html, 'og:description') ||
         extractMeta(html, 'description') ||
         extractMeta(html, 'twitter:description');
       brand = extractMeta(html, 'product:brand') || extractMeta(html, 'og:site_name');
       priceStr =
-        extractMeta(html, 'product:price:amount') || extractMeta(html, 'og:price:amount');
+        amz.priceStr ||
+        extractMeta(html, 'product:price:amount') ||
+        extractMeta(html, 'og:price:amount');
 
       const jsonLdMatches =
         html.match(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi) || [];
@@ -208,6 +276,9 @@ export default async function handler(req: any, res: any) {
     if (!title) {
       title = extractSlugTitle(cleanFinalUrl);
     }
+    if (!image && asin) {
+      image = await verifyAmazonAsinImage(asin);
+    }
 
     const numericPrice = priceStr ? Number(String(priceStr).replace(/[^0-9.]/g, '')) : undefined;
     const stillMissingDetails = !image || !numericPrice;
@@ -224,7 +295,7 @@ export default async function handler(req: any, res: any) {
       partial: stillMissingDetails,
       message: stillMissingDetails
         ? title
-          ? `Extracted product name from ${cleanFinalUrl}. Please add image and price manually.`
+          ? `Extracted available details from ${cleanFinalUrl}. Please verify any missing fields.`
           : `Bot protection blocked extraction for ${cleanFinalUrl}. Your affiliate link is saved—please fill in the details manually.`
         : undefined,
     });
